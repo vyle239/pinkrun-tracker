@@ -1,6 +1,13 @@
 name: PinkRUN score tracker
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/track.yml'
+      - 'scripts/collect.py'
+      - 'requirements.txt'
+      - 'config.json'
   schedule:
     - cron: '7,22,37,52 * * * *'
 permissions:
@@ -12,7 +19,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   collect:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
@@ -22,6 +29,16 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m playwright install --with-deps chromium
       - run: python scripts/collect.py
+      - name: Upload collection diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scoreboard-debug
+          path: |
+            debug.html
+            debug.png
+          if-no-files-found: ignore
+          retention-days: 2
       - name: Save snapshot to repository
         run: |
           git config user.name 'pinkrun-tracker[bot]'
@@ -37,7 +54,7 @@ jobs:
   deploy:
     if: vars.ENABLE_PAGES == 'true'
     needs: collect
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
