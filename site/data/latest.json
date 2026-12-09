@@ -1,1 +1,80 @@
-null
+{
+  "at": "2026-12-09T11:48:20+07:00",
+  "teams": [
+    {
+      "id": "to doi 1: cong nghe thong tin & ecommerce operation",
+      "name": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation",
+      "rank": 1,
+      "km": 1235.4,
+      "avg": 39.9,
+      "registered": 31,
+      "completed": 12
+    },
+    {
+      "id": "to doi 4: marketing & online",
+      "name": "Tổ Đội 4: Marketing & Online",
+      "rank": 2,
+      "km": 789.3,
+      "avg": 15.2,
+      "registered": 52,
+      "completed": 4
+    },
+    {
+      "id": "to doi 8: productivity development & legal & phat trien sieu thi",
+      "name": "Tổ Đội 8: Productivity Development & Legal & Phát Triển Siêu thị",
+      "rank": 3,
+      "km": 600.5,
+      "avg": 16.2,
+      "registered": 37,
+      "completed": 2
+    },
+    {
+      "id": "to doi 2: van hanh he thong sieu thi",
+      "name": "Tổ Đội 2: Vận Hành Hệ Thống Siêu Thị",
+      "rank": 4,
+      "km": 455.7,
+      "avg": 32.5,
+      "registered": 14,
+      "completed": 4
+    },
+    {
+      "id": "to doi 7: nhan su & quan ly du an",
+      "name": "Tổ Đội 7: Nhân sự & Quản Lý Dự Án",
+      "rank": 5,
+      "km": 256.1,
+      "avg": 19.7,
+      "registered": 13,
+      "completed": 2
+    },
+    {
+      "id": "to doi 6: tai chinh - ke toan",
+      "name": "Tổ Đội 6: Tài chính - Kế toán",
+      "rank": 6,
+      "km": 226.2,
+      "avg": 25.1,
+      "registered": 9,
+      "completed": 2
+    },
+    {
+      "id": "to doi 5: ke hoach",
+      "name": "Tổ Đội 5: Kế Hoạch",
+      "rank": 7,
+      "km": 206.7,
+      "avg": 10.9,
+      "registered": 19,
+      "completed": 0
+    },
+    {
+      "id": "to doi 3: category management",
+      "name": "Tổ Đội 3: Category Management",
+      "rank": 8,
+      "km": 180.7,
+      "avg": 30.1,
+      "registered": 6,
+      "completed": 2
+    }
+  ],
+  "members": [],
+  "target_id": "to doi 4: marketing & online",
+  "member_warning": "Snapshot khôi phục từ bảng kết quả trong file chẩn đoán; chưa lấy toàn bộ BXH cá nhân."
+}
