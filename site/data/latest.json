@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-09T14:00:11+07:00",
+  "at": "2026-12-09T14:20:57+07:00",
   "teams": [
     {
       "id": "to doi 1: cong nghe thong tin & ecommerce operation",
@@ -390,7 +390,7 @@
     {
       "id": "bib:100183",
       "name": "Trung Nguyễn",
-      "rank": 146,
+      "rank": 145,
       "km": 0.0,
       "bib": "100183",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -444,6 +444,14 @@
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
+      "id": "bib:100163",
+      "name": "Phạm Khải",
+      "rank": 154,
+      "km": 0.0,
+      "bib": "100163",
+      "club": "Tổ Đội 4: Marketing & Online"
+    },
+    {
       "id": "bib:100157",
       "name": "Lê Hà",
       "rank": 156,
@@ -460,14 +468,6 @@
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
-      "id": "bib:100163",
-      "name": "Phạm Khải",
-      "rank": 160,
-      "km": 0.0,
-      "bib": "100163",
-      "club": "Tổ Đội 4: Marketing & Online"
-    },
-    {
       "id": "bib:100147",
       "name": "Nguyễn Minh Quân",
       "rank": 161,
@@ -478,7 +478,7 @@
     {
       "id": "bib:100139",
       "name": "Châu Ngọc Trần Hồng",
-      "rank": 169,
+      "rank": 167,
       "km": 0.0,
       "bib": "100139",
       "club": "Tổ Đội 4: Marketing & Online"
