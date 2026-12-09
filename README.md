@@ -1,1 +1,21 @@
-# pinkrun-tracker
+# PinkRUN 2026 — Marketing Online tracker
+
+**Trạng thái:** starter repo, chưa chạy live trên VietRace365. Web công khai tải scoreboard bằng JavaScript; môi trường tạo repo không truy cập được trình duyệt live. Collector dùng Playwright với nhận diện bảng theo tiêu đề và pagination theo DOM; cần kiểm thử lần đầu trên runner. Không có dữ liệu giả trong `site/data`. Demo chỉ là dữ liệu minh họa được bật bằng nút Xem demo.
+
+## Setup
+
+1. Tạo GitHub repository **private** tên `pinkrun-tracker`. Upload toàn bộ nội dung thư mục này, gồm `.github/workflows/track.yml` (thư mục ẩn). Có thể dùng GitHub Desktop hoặc `git init; git add .; git commit -m "Initial tracker"; git branch -M main; git remote add origin <URL repo>; git push -u origin main`.
+2. Settings > Actions > General: cho phép workflow ghi repo (Read and write permissions nếu chính sách tổ chức cho phép). Actions > PinkRUN score tracker > Run workflow. Các snapshot sẽ commit về `site/data/history.json`, bản mới nhất `site/data/latest.json`.
+3. Kiểm tra log lần đầu: số team, số VĐV và tên đội; đối chiếu với trang gốc. Nếu cấu trúc trang khác, sửa các selector trong `config.json` (CSS selector bảng, nút next, dropdown team); các selector để trống mặc định auto-detect. Nếu website không có dropdown team, điền `member_bibs` hoặc `member_names` chính xác theo roster chính thức. Không suy đoán thành viên. Collector sẽ tiếp tục lưu team nếu riêng roster bị lỗi và hiển thị cảnh báo. Nếu bảng không đủ số đăng ký do loại trừ VĐV, cần xác minh quy tắc nguồn trước khi chỉnh điều kiện kiểm tra completeness. Nếu không có next selector nhưng nguồn còn trang, phải cấu hình selector đúng; đối chiếu tổng số đội lần đầu.
+4. Xem dashboard nội bộ: tải `site/index.html` cùng `site/data/history.json`, mở HTML và dùng nút Nhập snapshot JSON; hoặc chạy `python -m http.server 8080 --directory site` và mở localhost:8080. Có thể dùng hosting nội bộ có xác thực. GitHub Pages **không bật mặc định** vì chứa tên và thành tích nhân viên. Chỉ bật khi có quyền chia sẻ và đã xác nhận quyền truy cập: Settings > Pages > Source: GitHub Actions; Settings > Secrets and variables > Actions > Variables > `ENABLE_PAGES=true`. GitHub Pages có thể công khai dù repo private tùy gói/quyền, không mặc định coi là private. Nếu cần, đổi `publish_member_names=false` trước lần chạy đầu tiên (chỉ xuất mã giả danh; không xóa tên đã có trong git history). Không đăng nội dung nội bộ lên repo công khai nếu chưa được phép.
+5. Lịch chạy mỗi 15 phút (phút 07,22,37,52 UTC), phụ thuộc queue GitHub; dashboard tự tải JSON mỗi phút khi mở qua HTTP. Khi kết thúc giải (20/12 23:59 GMT+7), chạy thủ công lần cuối sau khi BTC chốt số rồi disable workflow để tránh tiêu tốn tài nguyên. Không đảm bảo thời gian cập nhật tuyệt đối.
+
+## Logic
+- Snapshot timestamp GMT+7 là thời điểm hoàn tất lấy dữ liệu, không phải thời điểm hoạt động chạy bộ. Trang đội và cá nhân có thể lệch vài giây/phút vì lấy tuần tự.
+- Tăng lần trước = km hiện tại − km snapshot ngay trước. Tăng hôm nay = km hiện tại − km snapshot gần 00:00 nhất trước hoặc đúng mốc, trong 40 phút. Tăng cùng giờ hôm qua = km hiện tại − km snapshot gần thời điểm hiện tại trừ 24 giờ (±40 phút). Nếu thiếu snapshot/ID, để trống, không suy ra 0. Bảng ngày quá khứ cần snapshot cuối ngày trong 40 phút trước nửa đêm. Tăng/giảm phản ánh số được công nhận, có thể do đồng bộ muộn/hủy thành tích, không phải log ngày thực tế chạy.
+- Gap = đội khác − Marketing Online; dương là đối thủ dẫn. Hiển thị tổng km và km TB theo nguồn; giữ nguyên thứ hạng nguồn thay vì tự xếp theo tổng km. Hạng cá nhân lấy BXH tổng trước khi lọc team. Δ hạng dương là leo hạng. Progress = km/50, thanh tối đa 100%, số km và % vẫn hiển thị nếu vượt mục tiêu. Không nhân đôi Chủ Nhật lần thứ hai.
+- History bắt đầu khi chạy thành công; không tự khôi phục dữ liệu 01–08/12. Nếu có snapshot cũ đúng schema, có thể nhập vào history.json trước khi chạy. Không có số liệu lịch sử cùng giờ thì không tính được.
+- Mặc định ghi tên VĐV vì yêu cầu theo dõi từng thành viên; repo private, Pages tắt. Nên giới hạn quyền truy cập, chỉ dùng nguồn được phép đọc. Không bypass đăng nhập/anti-bot.
+
+## Local collector
+`pip install -r requirements.txt` rồi `python -m playwright install chromium` và `python scripts/collect.py`. Nếu lỗi, xem log, `debug.png`/`debug.html` tại local (không commit các file debug). `python -m py_compile scripts/collect.py` kiểm tra cú pháp. Cấu hình scraper có thể cần điều chỉnh sau lần kiểm chứng live.
