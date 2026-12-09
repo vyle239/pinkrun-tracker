@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-10T05:31:20+07:00",
+  "at": "2026-12-10T06:40:03+07:00",
   "teams": [
     {
       "id": "to doi 1: cong nghe thong tin & ecommerce operation",
       "name": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation",
       "rank": 1,
-      "km": 1307.2,
-      "avg": 42.2,
+      "km": 1326.4,
+      "avg": 42.8,
       "registered": 31,
       "completed": 13
     },
@@ -14,8 +14,8 @@
       "id": "to doi 4: marketing & online",
       "name": "Tổ Đội 4: Marketing & Online",
       "rank": 2,
-      "km": 969.9,
-      "avg": 18.7,
+      "km": 982.6,
+      "avg": 18.9,
       "registered": 52,
       "completed": 6
     },
@@ -164,9 +164,17 @@
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
+      "id": "bib:100161",
+      "name": "Huyền Nguyễn",
+      "rank": 47,
+      "km": 33.8,
+      "bib": "100161",
+      "club": "Tổ Đội 4: Marketing & Online"
+    },
+    {
       "id": "bib:100154",
       "name": "Trần Hiển Quân",
-      "rank": 50,
+      "rank": 51,
       "km": 32.9,
       "bib": "100154",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -174,7 +182,7 @@
     {
       "id": "bib:100069",
       "name": "Huynh Danh",
-      "rank": 52,
+      "rank": 53,
       "km": 32.2,
       "bib": "100069",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -182,7 +190,7 @@
     {
       "id": "bib:100153",
       "name": "Phạm Hân",
-      "rank": 53,
+      "rank": 54,
       "km": 31.2,
       "bib": "100153",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -190,17 +198,9 @@
     {
       "id": "bib:100121",
       "name": "Le Vy",
-      "rank": 59,
+      "rank": 60,
       "km": 29.3,
       "bib": "100121",
-      "club": "Tổ Đội 4: Marketing & Online"
-    },
-    {
-      "id": "bib:100161",
-      "name": "Huyền Nguyễn",
-      "rank": 62,
-      "km": 27.6,
-      "bib": "100161",
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
@@ -260,9 +260,17 @@
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
+      "id": "bib:100166",
+      "name": "Luan Le",
+      "rank": 90,
+      "km": 15.5,
+      "bib": "100166",
+      "club": "Tổ Đội 4: Marketing & Online"
+    },
+    {
       "id": "bib:100122",
       "name": "Phạm Công Trưởng",
-      "rank": 91,
+      "rank": 92,
       "km": 15.3,
       "bib": "100122",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -270,7 +278,7 @@
     {
       "id": "bib:100138",
       "name": "Trương Thị Minh Thùy",
-      "rank": 93,
+      "rank": 94,
       "km": 14.2,
       "bib": "100138",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -278,25 +286,17 @@
     {
       "id": "bib:100162",
       "name": "Ngọc Bảo",
-      "rank": 98,
-      "km": 12.5,
+      "rank": 97,
+      "km": 13.8,
       "bib": "100162",
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
       "id": "bib:100167",
       "name": "Vương Thảo",
-      "rank": 101,
+      "rank": 102,
       "km": 11.3,
       "bib": "100167",
-      "club": "Tổ Đội 4: Marketing & Online"
-    },
-    {
-      "id": "bib:100166",
-      "name": "Luan Le",
-      "rank": 106,
-      "km": 10.3,
-      "bib": "100166",
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
@@ -446,7 +446,7 @@
     {
       "id": "bib:100183",
       "name": "Trung Nguyễn",
-      "rank": 154,
+      "rank": 153,
       "km": 0.0,
       "bib": "100183",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -460,19 +460,19 @@
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
-      "id": "bib:100176",
-      "name": "Dy Dy",
+      "id": "bib:100170",
+      "name": "Thơ 9a6",
       "rank": 156,
       "km": 0.0,
-      "bib": "100176",
+      "bib": "100170",
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
-      "id": "bib:100170",
-      "name": "Thơ 9a6",
+      "id": "bib:100176",
+      "name": "Dy Dy",
       "rank": 157,
       "km": 0.0,
-      "bib": "100170",
+      "bib": "100176",
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
