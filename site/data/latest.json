@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-09T14:40:08+07:00",
+  "at": "2026-12-09T15:38:37+07:00",
   "teams": [
     {
       "id": "to doi 1: cong nghe thong tin & ecommerce operation",
@@ -388,17 +388,17 @@
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
-      "id": "bib:100179",
-      "name": "Nguyễn Thảo",
-      "rank": 146,
+      "id": "bib:100183",
+      "name": "Trung Nguyễn",
+      "rank": 145,
       "km": 0.0,
-      "bib": "100179",
+      "bib": "100183",
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
       "id": "bib:100178",
       "name": "Nguyễn Thị Hương Giang Thị Hương Giang",
-      "rank": 148,
+      "rank": 146,
       "km": 0.0,
       "bib": "100178",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -412,11 +412,11 @@
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
-      "id": "bib:100183",
-      "name": "Trung Nguyễn",
+      "id": "bib:100179",
+      "name": "Nguyễn Thảo",
       "rank": 150,
       "km": 0.0,
-      "bib": "100183",
+      "bib": "100179",
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
@@ -428,11 +428,11 @@
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
-      "id": "bib:100170",
-      "name": "Thơ 9a6",
+      "id": "bib:100163",
+      "name": "Phạm Khải",
       "rank": 152,
       "km": 0.0,
-      "bib": "100170",
+      "bib": "100163",
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
@@ -444,17 +444,9 @@
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
-      "id": "bib:100163",
-      "name": "Phạm Khải",
-      "rank": 155,
-      "km": 0.0,
-      "bib": "100163",
-      "club": "Tổ Đội 4: Marketing & Online"
-    },
-    {
       "id": "bib:100155",
       "name": "Nguyễn Quỳnh Anh Thư",
-      "rank": 158,
+      "rank": 154,
       "km": 0.0,
       "bib": "100155",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -462,9 +454,17 @@
     {
       "id": "bib:100157",
       "name": "Lê Hà",
-      "rank": 159,
+      "rank": 155,
       "km": 0.0,
       "bib": "100157",
+      "club": "Tổ Đội 4: Marketing & Online"
+    },
+    {
+      "id": "bib:100170",
+      "name": "Thơ 9a6",
+      "rank": 159,
+      "km": 0.0,
+      "bib": "100170",
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
@@ -478,7 +478,7 @@
     {
       "id": "bib:100139",
       "name": "Châu Ngọc Trần Hồng",
-      "rank": 168,
+      "rank": 167,
       "km": 0.0,
       "bib": "100139",
       "club": "Tổ Đội 4: Marketing & Online"
