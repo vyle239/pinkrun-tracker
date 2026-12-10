@@ -119,24 +119,38 @@ def collect():
             if len(matches)!=1: raise RuntimeError('Target team not uniquely identified')
             target=matches[0]
             members=[]; warning=None
+            opponent_members=[]; opponent_warning=None
             try:
                 open_page(page)
                 people=all_rows(page,'individual')
                 expected=sum(x['registered'] or 0 for x in teams)
                 print(f'Global scoreboard: {len(people)} rows / {expected} registered',file=sys.stderr)
                 members=get_members(page,people,target)
+                opponent=next((x for x in teams if x['id'].startswith('to doi 1:')),None)
+                if opponent:
+                    opponent_members=get_members(page,people,opponent)
+                    if len(opponent_members)!=opponent['registered']:
+                        opponent_warning=f'Team 1 roster incomplete: {len(opponent_members)} / {opponent["registered"]}'
+                else:
+                    opponent_warning='Team 1 not found in scoreboard'
                 if target['registered'] is not None and len(members)!=target['registered']:
                     warning=f'Team roster incomplete: {len(members)} vs {target["registered"]} registered'; print(warning,file=sys.stderr)
                 if not members: raise RuntimeError('No target members')
             except Exception as e:
-                members=[]; warning=str(e); print('MEMBER WARNING:',warning,file=sys.stderr)
+                members=[]; warning=str(e); opponent_members=[]; opponent_warning=str(e); print('MEMBER WARNING:',warning,file=sys.stderr)
                 (ROOT/'debug.html').write_text(page.content())
                 page.screenshot(path=str(ROOT/'debug.png'),full_page=True)
             if not CFG['publish_member_names']:
                 for x in members:
                     anon=hashlib.sha256(x['id'].encode()).hexdigest()[:10]
                     x.update(id=anon,name='VĐV '+anon[:6],bib=None)
-            return {'at':datetime.now(TZ).isoformat(timespec='seconds'),'teams':teams,'members':members,'target_id':target['id'],'member_warning':warning}
+            # Keep stable IDs for comparison, without republishing opponent BIB numbers.
+            for x in opponent_members:
+                anon=hashlib.sha256(x['id'].encode()).hexdigest()[:16]
+                x['id']='athlete:'+anon
+                x.pop('bib',None)
+                if not CFG['publish_member_names']: x['name']='VĐV '+anon[:6]
+            return {'at':datetime.now(TZ).isoformat(timespec='seconds'),'teams':teams,'members':members,'target_id':target['id'],'member_warning':warning,'opponent_members':opponent_members,'opponent_warning':opponent_warning}
         except Exception:
             page.screenshot(path=str(ROOT/'debug.png'),full_page=True)
             (ROOT/'debug.html').write_text(page.content())
