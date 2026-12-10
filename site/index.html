@@ -81,6 +81,7 @@ const todayKey=()=>day(isDemo&&hist.length?t(hist.at(-1)):Date.now());
 const todayDelta=lookup=>calendarBounds(todayKey(),lookup)?.n??null;
 const dayNote='Ngày lịch GMT+7: 00:00–23:59; hôm nay tính đến snapshot mới nhất. ~ = ước tính từ mốc gần 00:00/cuối ngày (tối đa 40 phút); — = thiếu mốc, không suy diễn. Rê chuột lên số để xem nguồn và mốc. Ngày 08–09/12 bổ sung ảnh đầu/cuối ngày cấp tổ đội (giờ quy ước); không có dữ liệu cá nhân từ ảnh.';
 
+const manualTeam1Events=[{"id":"athlete:ecd181fda630f460","name":"Phạm Lê Dịu Ái","km":6.3},{"id":"athlete:da49a321b5539ae9","name":"Nguyễn Duy","km":11.6},{"id":"athlete:68f4096acf5b81c9","name":"Qui Duy","km":8.9}];
 function renderDuel(){
   const current=hist.at(-1);
   const teamNo=x=>String(x?.id??'').match(/^to doi ([14]):/)?.[1]??(x?.id==='t1'?'1':x?.id==='t4'?'4':null);
@@ -120,11 +121,18 @@ function renderDuel(){
         events.push({x,n,a:t(before),b:t(after)});
       }
     }
+    if(no==='1'&&!isDemo&&(chosen==='all'||chosen==='2026-12-10')){
+      const firstSnapshot=liveHistory.find(s=>s.at==='2026-12-10T10:51:11+07:00');
+      if(firstSnapshot)for(const entry of manualTeam1Events){
+        const x=people(firstSnapshot,no).find(p=>p.id===entry.id);
+        if(x&&matches(x))events.push({x,n:entry.km,a:null,b:t(firstSnapshot),manual:true});
+      }
+    }
     events.sort((a,b)=>b.b-a.b||Math.abs(b.n)-Math.abs(a.n));
     const limit=$('feedLimit'+no).value,shown=limit==='all'?events:events.slice(0,Number(limit)||100);
     const color=no==='4'?'t4text':'t1text';
-    $('feedEvents'+no).innerHTML=shown.length?'<table><thead><tr><th>Ngày ghi nhận</th><th>Khung giờ (GMT+7)</th><th>Team</th><th>Thành viên</th><th>KM thay đổi</th><th>Tổng sau cập nhật</th></tr></thead><tbody>'+shown.map(e=>'<tr><td>'+dateLabel(day(e.b))+'</td><td>'+esc(day(e.a)===day(e.b)?clock(e.a)+' – '+clock(e.b):dateLabel(day(e.a))+' '+clock(e.a)+' – '+dateLabel(day(e.b))+' '+clock(e.b))+'</td><td><span class="team-chip '+color+'">TEAM 0'+no+'</span></td><td class="athlete-name '+color+'">'+esc(e.x.name)+'</td><td class="'+(e.n>0?'event-up':'event-down')+'">'+(e.n>0?'+':'')+fmt(e.n)+' km</td><td>'+fmt(e.x.km)+' km</td></tr>').join('')+'</tbody></table>':'<div class="empty">Chưa ghi nhận thay đổi có đủ hai snapshot liên tiếp trong lựa chọn này.</div>';
-    $('feedNote'+no).textContent='Hiển thị '+shown.length+'/'+events.length+' thay đổi. '+(first?'Bắt đầu tracking cá nhân: '+time(t(first))+'. ':'Chưa có snapshot cá nhân. ')+'KM âm có thể do BTC điều chỉnh. Khoảng qua 00:00 không xác định được KM thuộc ngày nào.';
+    $('feedEvents'+no).innerHTML=shown.length?'<table><thead><tr><th>Ngày ghi nhận</th><th>Khung giờ (GMT+7)</th><th>Team</th><th>Thành viên</th><th>KM thay đổi</th><th>Tổng sau cập nhật</th></tr></thead><tbody>'+shown.map(e=>'<tr><td>'+dateLabel(day(e.b))+'</td><td>'+esc(e.manual?'Trước 10:51 · bổ sung thủ công':day(e.a)===day(e.b)?clock(e.a)+' – '+clock(e.b):dateLabel(day(e.a))+' '+clock(e.a)+' – '+dateLabel(day(e.b))+' '+clock(e.b))+'</td><td><span class="team-chip '+color+'">TEAM 0'+no+'</span></td><td class="athlete-name '+color+'">'+esc(e.x.name)+'</td><td class="'+(e.n>0?'event-up':'event-down')+'">'+(e.n>0?'+':'')+fmt(e.n)+' km</td><td>'+fmt(e.x.km)+' km'+(e.manual?' <small class="muted">(mốc 10:51)</small>':'')+'</td></tr>').join('')+'</tbody></table>':'<div class="empty">Chưa ghi nhận thay đổi có đủ hai snapshot liên tiếp trong lựa chọn này.</div>';
+    $('feedNote'+no).textContent='Hiển thị '+shown.length+'/'+events.length+' thay đổi. '+(first?'Bắt đầu tracking cá nhân: '+time(t(first))+'. ':'Chưa có snapshot cá nhân. ')+'KM âm có thể do BTC điều chỉnh. Khoảng qua 00:00 không xác định được KM thuộc ngày nào.'+(no==='1'&&!isDemo?' Ba dòng bổ sung thủ công ngày 10/12 trước 10:51 (tổng +26,8 km), không rõ giờ cụ thể; không cộng lại vào tổng KM chính thức.':'');
   }
 }
 
