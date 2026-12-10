@@ -34,6 +34,7 @@ button,select,label.file{background:#251b32;border:1px solid #493552;color:#f7ef
 .duel-detail .event-down{color:#ff849e}.duel-detail .event-up{color:#55e5ad}
 @media(max-width:550px){.duel-team{padding:12px}.duel-team b{font-size:24px}.duel .duel-cards{gap:8px}.duel-detail .search{width:100%}}
 .activity-team4{border-top:3px solid #ff4da6}.activity-team1{border-top:3px solid #829bff}
+.feed-detail summary{cursor:pointer;color:var(--muted);font-size:12px}.feed-event-line{display:flex;gap:14px;justify-content:space-between;padding:6px 0;font-size:12px}.feed-detail[open]{min-width:220px}.duel-detail tfoot td{background:#251c32;border-top:1px solid #493552;position:sticky;bottom:0;font-weight:700}
 </style></head><body><main><header><div><div class="brand">OLYMPINK 2026 / PINKRUN</div><h1>RACE ARENA<span style="color:#ff79bf"> / 2026</span></h1><p>01–20/12/2026 · Mục tiêu 50 km/người · GMT+7</p></div><div class="actions"><button id="reload">↻ Tải dữ liệu mới</button><a href="https://github.com/vyle239/pinkrun-tracker/actions/workflows/track.yml" target="_blank" rel="noopener" style="align-self:center">Crawl ngay (Actions)</a><label class="file">Nhập snapshot JSON<input id="upload" type="file" accept=".json" hidden></label><button id="demo">Xem demo</button></div></header><div id="status" class="meta" aria-live="polite">Đang tải dữ liệu…</div><div class="hero"><div><span class="pill">TỔ ĐỘI 4</span><h2>Marketing &amp; Online</h2><p id="heroSub">Chưa có snapshot hợp lệ</p></div><div><div class="big" id="total">— km</div><p>Tổng quãng đường được ghi nhận</p></div></div><div class="kpis" id="kpis"></div>
 <section class="panel duel" id="headToHead">
   <div class="sectionhead"><div><div class="eyebrow">HEAD TO HEAD / TEAM 01 VS 04</div><h2>Cuộc đua hai tổ đội</h2><p>So sánh số KM được VietRace365 ghi nhận · cập nhật theo snapshot</p></div><span class="meta" id="duelTime"></span></div>
@@ -42,11 +43,11 @@ button,select,label.file{background:#251b32;border:1px solid #493552;color:#f7ef
   <p class="meta" id="duelDailyNote">Ngày lịch GMT+7: 00:00–23:59; hôm nay tính đến snapshot mới nhất.</p>
 </section>
 <section class="panel duel-detail activity-team4">
-  <div class="sectionhead"><div><div class="eyebrow t4text">TEAM 04 / MARKETING &amp; ONLINE</div><h2>Activity feed · KM thay đổi</h2><p>Thời gian giữa hai lần ghi nhận, không phải giờ bắt đầu/kết thúc chạy.</p></div><div class="filters"><input class="search" id="feedSearch4" placeholder="Tìm tên thành viên" aria-label="Tìm thành viên đội 4"><select id="feedDate4" aria-label="Ngày ghi nhận đội 4"></select><select id="feedLimit4" aria-label="Số dòng hiển thị đội 4"><option value="100">100 dòng</option><option value="300">300 dòng</option><option value="all">Tất cả</option></select></div></div>
+  <div class="sectionhead"><div><div class="eyebrow t4text">TEAM 04 / MARKETING &amp; ONLINE</div><h2>Activity feed · KM thay đổi</h2><p>Mỗi thành viên một dòng · cộng KM thay đổi theo ngày/kỳ lọc · mở khung giờ để xem từng lượt.</p></div><div class="filters"><input class="search" id="feedSearch4" placeholder="Tìm tên thành viên" aria-label="Tìm thành viên đội 4"><select id="feedDate4" aria-label="Ngày ghi nhận đội 4"></select><select id="feedLimit4" aria-label="Số dòng hiển thị đội 4"><option value="100">100 dòng</option><option value="300">300 dòng</option><option value="all">Tất cả</option></select></div></div>
   <div class="scroll" id="feedEvents4"></div><p class="meta" id="feedNote4"></p>
 </section>
 <section class="panel duel-detail activity-team1">
-  <div class="sectionhead"><div><div class="eyebrow t1text">TEAM 01 / IT &amp; ECOM</div><h2>Activity feed · KM thay đổi</h2><p>Thời gian giữa hai lần ghi nhận, không phải giờ bắt đầu/kết thúc chạy.</p></div><div class="filters"><input class="search" id="feedSearch1" placeholder="Tìm tên thành viên" aria-label="Tìm thành viên đội 1"><select id="feedDate1" aria-label="Ngày ghi nhận đội 1"></select><select id="feedLimit1" aria-label="Số dòng hiển thị đội 1"><option value="100">100 dòng</option><option value="300">300 dòng</option><option value="all">Tất cả</option></select></div></div>
+  <div class="sectionhead"><div><div class="eyebrow t1text">TEAM 01 / IT &amp; ECOM</div><h2>Activity feed · KM thay đổi</h2><p>Mỗi thành viên một dòng · cộng KM thay đổi theo ngày/kỳ lọc · mở khung giờ để xem từng lượt.</p></div><div class="filters"><input class="search" id="feedSearch1" placeholder="Tìm tên thành viên" aria-label="Tìm thành viên đội 1"><select id="feedDate1" aria-label="Ngày ghi nhận đội 1"></select><select id="feedLimit1" aria-label="Số dòng hiển thị đội 1"><option value="100">100 dòng</option><option value="300">300 dòng</option><option value="all">Tất cả</option></select></div></div>
   <div class="scroll" id="feedEvents1"></div><p class="meta" id="feedNote1"></p>
 </section><div class="arena-extra" style="grid-template-columns:1fr"><section class="panel"><div class="eyebrow">Daily MVP / Top 3</div><h2>Daily Champions</h2><div id="champions" class="champ-list"></div></section></div>
 <section class="panel"><div class="sectionhead"><div><div class="eyebrow">01 / TEAM BATTLEBOARD</div><h2>Bảng xếp hạng tổ đội</h2><p>Thứ hạng chính thức · KM hôm nay từ 00:00 · đối chiếu 24h riêng</p></div><div class="meta" id="compare"></div></div><div class="scroll"><table><thead><tr><th>Hạng</th><th>Tổ đội</th><th>Tổng km</th><th>+ Hôm nay</th><th>+ Cùng giờ hôm qua</th><th>Gap tổng km*</th></tr></thead><tbody id="teams"></tbody></table></div><p class="meta">* Gap = đội đối chiếu − Marketing Online. Dương: đội đó đang dẫn; âm: Marketing Online đang dẫn.</p></section>
@@ -128,11 +129,27 @@ function renderDuel(){
         if(x&&matches(x))events.push({x,n:entry.km,a:null,b:t(firstSnapshot),manual:true});
       }
     }
-    events.sort((a,b)=>b.b-a.b||Math.abs(b.n)-Math.abs(a.n));
-    const limit=$('feedLimit'+no).value,shown=limit==='all'?events:events.slice(0,Number(limit)||100);
+    // Sum distinct observations by stable athlete ID, not by display name.
+    const grouped=new Map(),seenEvents=new Set();
+    const windowLabel=e=>e.manual?'Trước 10:51 · thủ công':day(e.a)===day(e.b)?clock(e.a)+' – '+clock(e.b):dateLabel(day(e.a))+' '+clock(e.a)+' – '+dateLabel(day(e.b))+' '+clock(e.b);
+    for(const e of events){
+      const key=JSON.stringify([e.x.id,e.a,e.b,e.n,!!e.manual]);
+      if(seenEvents.has(key))continue;
+      seenEvents.add(key);
+      let g=grouped.get(e.x.id);
+      if(!g){g={x:e.x,n:0,b:e.b,events:[]};grouped.set(e.x.id,g);}
+      g.n+=e.n;g.events.push(e);
+      if(e.b>=g.b){g.x=e.x;g.b=e.b;}
+    }
+    const athletes=[...grouped.values()].map(g=>({...g,n:Math.round(g.n*1e6)/1e6,events:g.events.sort((a,b)=>b.b-a.b)})).sort((a,b)=>b.n-a.n||b.b-a.b||a.x.name.localeCompare(b.x.name,'vi'));
+    const limit=$('feedLimit'+no).value,shown=limit==='all'?athletes:athletes.slice(0,Number(limit)||100);
     const color=no==='4'?'t4text':'t1text';
-    $('feedEvents'+no).innerHTML=shown.length?'<table><thead><tr><th>Ngày ghi nhận</th><th>Khung giờ (GMT+7)</th><th>Team</th><th>Thành viên</th><th>KM thay đổi</th><th>Tổng sau cập nhật</th></tr></thead><tbody>'+shown.map(e=>'<tr><td>'+dateLabel(day(e.b))+'</td><td>'+esc(e.manual?'Trước 10:51 · bổ sung thủ công':day(e.a)===day(e.b)?clock(e.a)+' – '+clock(e.b):dateLabel(day(e.a))+' '+clock(e.a)+' – '+dateLabel(day(e.b))+' '+clock(e.b))+'</td><td><span class="team-chip '+color+'">TEAM 0'+no+'</span></td><td class="athlete-name '+color+'">'+esc(e.x.name)+'</td><td class="'+(e.n>0?'event-up':'event-down')+'">'+(e.n>0?'+':'')+fmt(e.n)+' km</td><td>'+fmt(e.x.km)+' km'+(e.manual?' <small class="muted">(mốc 10:51)</small>':'')+'</td></tr>').join('')+'</tbody></table>':'<div class="empty">Chưa ghi nhận thay đổi có đủ hai snapshot liên tiếp trong lựa chọn này.</div>';
-    $('feedNote'+no).textContent='Hiển thị '+shown.length+'/'+events.length+' thay đổi. '+(first?'Bắt đầu tracking cá nhân: '+time(t(first))+'. ':'Chưa có snapshot cá nhân. ')+'KM âm có thể do BTC điều chỉnh. Khoảng qua 00:00 không xác định được KM thuộc ngày nào.'+(no==='1'&&!isDemo?' Ba dòng bổ sung thủ công ngày 10/12 trước 10:51 (tổng +26,8 km), không rõ giờ cụ thể; không cộng lại vào tổng KM chính thức.':'');
+    const periodLabel=g=>{const firstDay=day(g.events.at(-1).b),lastDay=day(g.b);return firstDay===lastDay?dateLabel(lastDay):dateLabel(firstDay)+' – '+dateLabel(lastDay);};
+    const kmLabel=n=>(n>0?'+':'')+fmt(n)+' km';
+    const eventColor=n=>n>0?'event-up':n<0?'event-down':'muted';
+    $('feedEvents'+no).innerHTML=shown.length?'<table><thead><tr><th>Ngày ghi nhận</th><th>Khung giờ / Chi tiết</th><th>Team</th><th>Thành viên</th><th>Số lượt</th><th>Tổng KM thay đổi</th><th>Tổng KM sau cập nhật cuối</th></tr></thead><tbody>'+shown.map(g=>'<tr><td>'+periodLabel(g)+'</td><td><details class="feed-detail"><summary>'+esc(windowLabel(g.events[0]))+(g.events.length>1?' · +'+(g.events.length-1)+' lượt':'')+'</summary>'+g.events.map(e=>'<div class="feed-event-line"><span>'+dateLabel(day(e.b))+' · '+esc(windowLabel(e))+'</span><b class="'+eventColor(e.n)+'">'+kmLabel(e.n)+'</b></div>').join('')+'</details></td><td><span class="team-chip '+color+'">TEAM 0'+no+'</span></td><td class="athlete-name '+color+'">'+esc(g.x.name)+'</td><td>'+g.events.length+'</td><td class="'+eventColor(g.n)+'"><b>'+kmLabel(g.n)+'</b></td><td>'+fmt(g.x.km)+' km</td></tr>').join('')+'</tbody><tfoot><tr><td colspan="4"><b>Tổng ghi nhận · '+athletes.length+' thành viên</b></td><td>'+seenEvents.size+'</td><td class="'+eventColor(athletes.reduce((s,g)=>s+g.n,0))+'"><b>'+kmLabel(athletes.reduce((s,g)=>s+g.n,0))+'</b></td><td>—</td></tr></tfoot></table>':'<div class="empty">Chưa ghi nhận thay đổi có đủ hai snapshot liên tiếp trong lựa chọn này.</div>';
+    $('feedNote'+no).textContent='Hiển thị '+shown.length+'/'+athletes.length+' thành viên có biến động · '+seenEvents.size+' lượt ghi nhận. Tổng KM = cộng các thay đổi khác nhau (bao gồm điều chỉnh âm), theo ID thành viên trong kỳ lọc; không cộng tổng KM tích lũy. Tổng cuối bảng tính cả các dòng ngoài giới hạn hiển thị. Bấm khung giờ để xem từng lượt. '+(first?'Bắt đầu tracking cá nhân: '+time(t(first))+'. ':'Chưa có snapshot cá nhân. ')+'Khung giờ là khoảng phát hiện, không phải giờ chạy. Khoảng qua 00:00 được xếp theo ngày ghi nhận, không xác định được ngày chạy.'+(no==='1'&&!isDemo?' Bao gồm 3 lượt bổ sung thủ công trước 10:51 ngày 10/12 (+26,8 km) nếu kỳ lọc phù hợp. Không cộng lại vào tổng KM chính thức.':'');
+
   }
 }
 
