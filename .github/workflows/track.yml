@@ -21,7 +21,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,9 +29,38 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: pip
       - run: pip install -r requirements.txt
+      - name: Cache Chromium
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
       - run: python -m playwright install --with-deps chromium
-      - run: python scripts/collect.py
+      - name: Collect and publish snapshots in a short burst
+        shell: bash
+        run: |
+          git config user.name 'pinkrun-tracker[bot]'
+          git config user.email 'pinkrun-tracker@users.noreply.github.com'
+          # First snapshot immediately; at most two follow-up observations.
+          # Respect a 90-second gap between completed collections.
+          successful=0
+          for round in 1 2 3; do
+            if [ "$round" -gt 1 ]; then sleep 90; fi
+            echo "Collect round $round/3 at $(date -u +%FT%TZ)"
+            if timeout 180s python scripts/collect.py; then
+              git add site/data
+              if ! git diff --cached --quiet; then
+                git commit -m "PinkRUN snapshot $(date -u +%FT%TZ)"
+                git pull --rebase origin main
+                git push
+              fi
+              successful=$((successful+1))
+            else
+              echo "::warning::Collection round $round failed; retaining last successful snapshot."
+            fi
+          done
+          test "$successful" -gt 0
       - name: Upload collection diagnostics
         if: failure()
         uses: actions/upload-artifact@v4
@@ -42,14 +71,6 @@ jobs:
             debug.png
           if-no-files-found: ignore
           retention-days: 2
-      - name: Save snapshot to repository
-        run: |
-          git config user.name 'pinkrun-tracker[bot]'
-          git config user.email 'pinkrun-tracker@users.noreply.github.com'
-          git add site/data
-          git commit -m "PinkRUN snapshot $(date -u +%FT%TZ)"
-          git pull --rebase origin main
-          git push
       - name: Publish dashboard artifact
         uses: actions/upload-pages-artifact@v4
         if: vars.ENABLE_PAGES == 'true'
