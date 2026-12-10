@@ -38,7 +38,7 @@ button,select,label.file{background:#251b32;border:1px solid #493552;color:#f7ef
   <div class="sectionhead"><div><div class="eyebrow">HEAD TO HEAD / TEAM 01 VS 04</div><h2>Cuộc đua hai tổ đội</h2><p>So sánh số KM được VietRace365 ghi nhận · cập nhật theo snapshot</p></div><span class="meta" id="duelTime"></span></div>
   <div id="duelHero"></div>
   <h3>KM tăng theo ngày</h3><div class="scroll" id="duelDaily"></div>
-  <p class="meta" id="duelDailyNote">Ngày lịch GMT+7: 00:00–23:59; hôm nay tính đến snapshot mới nhất.</p><div id="catchUpPlan"></div>
+  <p class="meta" id="duelDailyNote">Ngày lịch GMT+7: 00:00–23:59; hôm nay tính đến snapshot mới nhất.</p>
 </section>
 <section class="panel duel-detail">
   <div class="sectionhead"><div><div class="eyebrow">HEAD TO HEAD / ATHLETE ACTIVITY</div><h2>Chi tiết cá nhân hai tổ đội</h2><p>Tiến độ 50 KM · KM tăng theo ngày từ 10/12 (so với cuối ngày trước) · nhật ký theo khung giờ</p></div><div class="filters"><select id="duelTeam"><option value="both">Cả hai đội</option><option value="1">Team 1 · IT & Ecom</option><option value="4">Team 4 · Marketing</option></select><input class="search" id="duelSearch" placeholder="Tìm tên thành viên" aria-label="Tìm tên thành viên"></div></div>
@@ -95,20 +95,6 @@ function renderDuel(){
     '<div class="duel-cards">'+[['1',a],['4',b]].map(([no,x])=>'<div class="duel-team '+(no==='4'?'t4':'')+'"><small>'+esc(x.name)+'</small><b>'+fmt(x.km)+' km</b><div class="muted">#'+esc(x.rank??'—')+' · '+esc(x.registered??'—')+' người · '+fmt(x.avg)+' km/người</div></div>').join('')+'</div><div class="duel-line"><i style="width:'+(total?a.km/total*100:50)+'%"></i><i style="width:'+(total?b.km/total*100:50)+'%"></i></div><div class="duel-gap"><small class="muted">GAP TỔNG KM</small><b>'+fmt(Math.abs(gap))+' km</b><span class="muted">'+(gap>0?'Team 1 đang dẫn':gap<0?'Team 4 đang dẫn':'Hai đội đang bằng nhau')+'</span></div>':'<div class="empty">Chưa có đủ dữ liệu hai tổ đội</div>';
   $('duelDaily').innerHTML=days.length?'<table><thead><tr><th>Tổ đội</th><th>Tổng KM</th>'+days.map(d=>'<th>'+dateLabel(d)+'</th>').join('')+'</tr></thead><tbody>'+['1','4'].map(no=>{const x=team(current,no);return '<tr class="'+(no==='4'?'target':'')+'"><td>'+esc(x?.name??('Team '+no))+'</td><td>'+fmt(x?.km)+'</td>'+days.map(d=>dailyCell(d,no)).join('')+'</tr>'}).join('')+'<tr><td><b>Team 4 rút gap</b></td><td>—</td>'+days.map(d=>{const p=calendarBounds(d,z=>team(z,'1')),q=calendarBounds(d,z=>team(z,'4'));return '<td>'+((p&&q)?signed(q.n-p.n)+(p.approx||q.approx?' ~':''):'—')+'</td>'}).join('')+'</tr></tbody></table>':'<div class="empty">Chưa có dữ liệu</div>';
   $('duelDailyNote').textContent=dayNote;
-
-  const planDay=current?day(t(current)):null;
-  const futureDays=[];
-  if(planDay)for(let d=midnight(planDay)+86400000;d<=midnight('2026-12-20');d+=86400000)futureDays.push(day(d));
-  const doubleDays=futureDays.filter(d=>['2026-12-13','2026-12-20'].includes(d)).length;
-  const normalDays=futureDays.length-doubleDays;
-  const baselineIT=100,goalNormal=150,goalDouble=250;
-  const itAdd=normalDays*baselineIT+doubleDays*2*baselineIT;
-  const marketingAdd=normalDays*goalNormal+doubleDays*goalDouble;
-  const finishGap=gap==null?null:marketingAdd-itAdd-gap;
-  const required=futureDays.length?Math.max(0,(itAdd+(gap??0)+1)/futureDays.length):null;
-  const targetToday=calendarBounds(planDay,z=>team(z,'4'));
-  const currentIT=calendarBounds(planDay,z=>team(z,'1'));
-  $('catchUpPlan').innerHTML=a&&b&&gap!=null?'<section class="panel" style="background:#171322;margin-top:18px"><div class="eyebrow">RACE STRATEGY / ROAD TO #1</div><h2>Kế hoạch vượt IT &amp; Ecom</h2><p class="meta">Kịch bản theo tổng KM được công nhận, không phải cam kết kết quả. Team 1 giả định +100 km/ngày thường và +200 km/ngày x2; chưa tính phần còn lại của ngày snapshot.</p><div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(145px,1fr))"><div class="card"><small>Gap hiện tại</small><b>'+fmt(Math.abs(gap))+' km</b><small>'+(gap>0?'Team 1 đang dẫn':gap<0?'Team 4 đang dẫn':'Hai đội bằng nhau')+'</small></div><div class="card"><small>Team 4 rút gap hôm nay</small><b>'+((targetToday&&currentIT)?signed(targetToday.n-currentIT.n):'—')+'</b><small>KM Team 4 tăng − Team 1 tăng</small></div><div class="card"><small>TB cần đạt từ ngày mai</small><b>'+fmt(required)+'</b><small>KM/ngày được ghi nhận · '+futureDays.length+' ngày đầy đủ</small></div><div class="card"><small>Lead dự kiến cuối giải</small><b>'+fmt(finishGap)+' km</b><small>Dương: Team 4 vượt · âm: còn thiếu</small></div></div><div class="scroll"><table><thead><tr><th>Giai đoạn</th><th>Team 1 giả định</th><th>Team 4 target</th><th>Rút gap/ngày</th></tr></thead><tbody><tr><td>Ngày thường ('+normalDays+' ngày)</td><td>100 km</td><td class="t4text">150 km</td><td class="pos">+50 km</td></tr><tr><td>Ngày x2 ('+doubleDays+' ngày)</td><td>200 km</td><td class="t4text">250 km</td><td class="pos">+50 km</td></tr></tbody></table></div><p style="margin-top:12px">Team 4: '+fmt(goalNormal/(b.registered||52))+' km/người/ngày thường; ngày x2 tương đương '+fmt(goalDouble/2/(b.registered||52))+' km thực/người nếu áp dụng hệ số cho toàn bộ quãng đường hợp lệ. Tổ chức đi bộ/chạy tự nguyện theo thể lực, ưu tiên đều đặn và nghỉ khi cần.</p><p class="meta">Giả định ngày x2: 13 và 20/12, áp dụng cho cả hai đội. Theo dõi chênh lệch thực tế để điều chỉnh target; không tự nhân đôi dữ liệu VietRace365.</p></section>':'';
 
   const athleteDays=days.filter(d=>d>='2026-12-10');
   const selected=$('duelTeam').value;
