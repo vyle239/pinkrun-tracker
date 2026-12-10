@@ -35,6 +35,7 @@ button,select,label.file{background:#251b32;border:1px solid #493552;color:#f7ef
 @media(max-width:550px){.duel-team{padding:12px}.duel-team b{font-size:24px}.duel .duel-cards{gap:8px}.duel-detail .search{width:100%}}
 .activity-team4{border-top:3px solid #ff4da6}.activity-team1{border-top:3px solid #829bff}
 .feed-detail summary{cursor:pointer;color:var(--muted);font-size:12px}.feed-event-line{display:flex;gap:14px;justify-content:space-between;padding:6px 0;font-size:12px}.feed-detail[open]{min-width:220px}.duel-detail tfoot td{background:#251c32;border-top:1px solid #493552;position:sticky;bottom:0;font-weight:700}
+.daily-metrics th.day-group{text-align:center;border-left:1px solid #604364;background:#39243f;color:#ffb5db}.daily-metrics .day-end{border-right:1px solid #604364}.daily-metrics td.day-abs{background:#ffffff05}.daily-metrics th,.daily-metrics td{font-variant-numeric:tabular-nums}.daily-metrics th:not(:first-child),.daily-metrics td:not(:first-child){text-align:right}.daily-metrics th[rowspan]{vertical-align:middle}.daily-metrics td:first-child,.daily-metrics th:first-child[rowspan]{position:sticky;left:0;background:#21182d;z-index:1}.daily-metrics tr.target td:first-child{background:#49203e}
 </style></head><body><main><header><div><div class="brand">OLYMPINK 2026 / PINKRUN</div><h1>RACE ARENA<span style="color:#ff79bf"> / 2026</span></h1><p>01–20/12/2026 · Mục tiêu 50 km/người · GMT+7</p></div><div class="actions"><button id="reload">↻ Tải dữ liệu mới</button><a href="https://github.com/vyle239/pinkrun-tracker/actions/workflows/track.yml" target="_blank" rel="noopener" style="align-self:center">Crawl ngay (Actions)</a><label class="file">Nhập snapshot JSON<input id="upload" type="file" accept=".json" hidden></label><button id="demo">Xem demo</button></div></header><div id="status" class="meta" aria-live="polite">Đang tải dữ liệu…</div><div class="hero"><div><span class="pill">TỔ ĐỘI 4</span><h2>Marketing &amp; Online</h2><p id="heroSub">Chưa có snapshot hợp lệ</p></div><div><div class="big" id="total">— km</div><p>Tổng quãng đường được ghi nhận</p></div></div><div class="kpis" id="kpis"></div>
 <section class="panel duel" id="headToHead">
   <div class="sectionhead"><div><div class="eyebrow">HEAD TO HEAD / TEAM 01 VS 04</div><h2>Cuộc đua hai tổ đội</h2><p>So sánh số KM được VietRace365 ghi nhận · cập nhật theo snapshot</p></div><span class="meta" id="duelTime"></span></div>
@@ -97,8 +98,33 @@ function renderDuel(){
   const a=team(current,'1'),b=team(current,'4'),gap=diff(a,b),total=(a?.km??0)+(b?.km??0);
   $('duelHero').innerHTML=a&&b?
     '<div class="duel-cards">'+[['1',a],['4',b]].map(([no,x])=>'<div class="duel-team '+(no==='4'?'t4':'')+'"><small>'+esc(x.name)+'</small><b>'+fmt(x.km)+' km</b><div class="muted">#'+esc(x.rank??'—')+' · '+esc(x.registered??'—')+' người · '+fmt(x.avg)+' km/người</div></div>').join('')+'</div><div class="duel-line"><i style="width:'+(total?a.km/total*100:50)+'%"></i><i style="width:'+(total?b.km/total*100:50)+'%"></i></div><div class="duel-gap"><small class="muted">GAP TỔNG KM</small><b>'+fmt(Math.abs(gap))+' km</b><span class="muted">'+(gap>0?'Team 1 đang dẫn':gap<0?'Team 4 đang dẫn':'Hai đội đang bằng nhau')+'</span></div>':'<div class="empty">Chưa có đủ dữ liệu hai tổ đội</div>';
-  $('duelDaily').innerHTML=days.length?'<table><thead><tr><th>Tổ đội</th><th>Tổng KM</th>'+days.map(d=>'<th>'+dateLabel(d)+'</th>').join('')+'</tr></thead><tbody>'+['1','4'].map(no=>{const x=team(current,no);return '<tr class="'+(no==='4'?'target':'')+'"><td>'+esc(x?.name??('Team '+no))+'</td><td>'+fmt(x?.km)+'</td>'+days.map(d=>dailyCell(d,no)).join('')+'</tr>'}).join('')+'<tr><td><b>Team 4 rút gap</b></td><td>—</td>'+days.map(d=>{const p=calendarBounds(d,z=>team(z,'1')),q=calendarBounds(d,z=>team(z,'4'));return '<td>'+((p&&q)?signed(q.n-p.n)+(p.approx||q.approx?' ~':''):'—')+'</td>'}).join('')+'</tr></tbody></table>':'<div class="empty">Chưa có dữ liệu</div>';
-  $('duelDailyNote').textContent=dayNote;
+  // One date group = closing cumulative distance, net daily increase and growth vs opening distance.
+  const closeFor=(d,no)=>{
+    const end=midnight(d)+86400000;
+    const valid=hist.filter(s=>t(s)>=midnight(d)&&t(s)<end&&Number.isFinite(team(s,no)?.km));
+    const last=valid.at(-1);
+    if(!last)return null;
+    const isCurrent=d===day(t(current));
+    if(!isCurrent&&end-t(last)>tolerance)return null;
+    return {km:team(last,no).km,snap:last,approx:!isCurrent&&t(last)!==end-1000};
+  };
+  const dailyMetrics=(d,no)=>{
+    const close=closeFor(d,no),v=calendarBounds(d,z=>team(z,no));
+    const base=v?team(v.a,no)?.km:null;
+    const pct=v&&base>0?v.n/base*100:null;
+    const title=close?esc(close.snap.source_note??time(t(close.snap))):'Thiếu snapshot cuối ngày';
+    return '<td class="day-abs" title="'+title+'">'+(close?'<b>'+fmt(close.km)+'</b>'+(close.approx?' ~':''):'—')+'</td><td>'+calendarValue(d,z=>team(z,no))+'</td><td class="day-end">'+(pct==null?'—':signed(pct)+'%'+(v.approx?' ~':''))+'</td>';
+  };
+  const gapMetrics=d=>{
+    const p=calendarBounds(d,z=>team(z,'1')),q=calendarBounds(d,z=>team(z,'4')),c1=closeFor(d,'1'),c4=closeFor(d,'4');
+    const g=c1&&c4?c1.km-c4.km:null;
+    const reduction=p&&q?q.n-p.n:null;
+    const opening=p&&q?team(p.a,'1').km-team(q.a,'4').km:null;
+    const pct=reduction!=null&&opening>0?reduction/opening*100:null;
+    return '<td class="day-abs">'+(g==null?'—':'<b>'+fmt(g)+'</b>'+(c1.approx||c4.approx?' ~':''))+'</td><td>'+signed(reduction)+(p&&q&&(p.approx||q.approx)?' ~':'')+'</td><td class="day-end">'+(pct==null?'—':signed(pct)+'%'+(p.approx||q.approx?' ~':''))+'</td>';
+  };
+  $('duelDaily').innerHTML=days.length?'<table class="daily-metrics"><thead><tr><th rowspan="2">Tổ đội</th><th rowspan="2">Tổng KM hiện tại</th>'+days.map(d=>'<th colspan="3" class="day-group">'+dateLabel(d)+(d===day(t(current))?' · mới nhất':'')+'</th>').join('')+'</tr><tr>'+days.map(()=>'<th>Absolute (KM)</th><th>Uplift (KM)</th><th class="day-end">Uplift (%)</th>').join('')+'</tr></thead><tbody>'+['1','4'].map(no=>{const x=team(current,no);return '<tr class="'+(no==='4'?'target':'')+'"><td>'+esc(x?.name??('Team '+no))+'</td><td><b>'+fmt(x?.km)+'</b></td>'+days.map(d=>dailyMetrics(d,no)).join('')+'</tr>'}).join('')+'<tr><td><b>Gap Team 1 − Team 4 / mức rút gap</b></td><td>'+fmt(gap)+'</td>'+days.map(d=>gapMetrics(d)).join('')+'</tr></tbody></table>':'<div class="empty">Chưa có dữ liệu</div>';
+  $('duelDailyNote').textContent=dayNote+' Absolute = tổng KM tích lũy cuối ngày (ngày hiện tại: snapshot mới nhất). Uplift KM = Absolute − tổng đầu ngày; Uplift % = Uplift KM / tổng đầu ngày. Dòng Gap: Absolute là khoảng cách có dấu, uplift là KM rút ngắn gap, % là tỷ lệ rút ngắn trên gap đầu ngày (chỉ tính khi gap đầu ngày dương).';
 
   for(const no of ['4','1']){
     const query=$('feedSearch'+no).value.trim().toLocaleLowerCase('vi');
