@@ -1,11 +1,11 @@
 {
-  "at": "2026-12-10T07:57:06+07:00",
+  "at": "2026-12-10T09:57:32+07:00",
   "teams": [
     {
       "id": "to doi 1: cong nghe thong tin & ecommerce operation",
       "name": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation",
       "rank": 1,
-      "km": 1344.1,
+      "km": 1345.1,
       "avg": 43.4,
       "registered": 31,
       "completed": 14
@@ -14,7 +14,7 @@
       "id": "to doi 4: marketing & online",
       "name": "Tổ Đội 4: Marketing & Online",
       "rank": 2,
-      "km": 990.6,
+      "km": 992.3,
       "avg": 19.1,
       "registered": 52,
       "completed": 6
@@ -23,8 +23,8 @@
       "id": "to doi 8: productivity development & legal & phat trien sieu thi",
       "name": "Tổ Đội 8: Productivity Development & Legal & Phát Triển Siêu thị",
       "rank": 3,
-      "km": 654.9,
-      "avg": 17.7,
+      "km": 657.0,
+      "avg": 17.8,
       "registered": 37,
       "completed": 4
     },
@@ -140,9 +140,17 @@
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
+      "id": "bib:100161",
+      "name": "Huyền Nguyễn",
+      "rank": 42,
+      "km": 35.4,
+      "bib": "100161",
+      "club": "Tổ Đội 4: Marketing & Online"
+    },
+    {
       "id": "bib:100142",
       "name": "Ngọc Thi (Customer Growth)",
-      "rank": 42,
+      "rank": 43,
       "km": 35.4,
       "bib": "100142",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -150,7 +158,7 @@
     {
       "id": "bib:100119",
       "name": "Võ Thị Bích  Thuận",
-      "rank": 44,
+      "rank": 45,
       "km": 34.7,
       "bib": "100119",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -158,17 +166,9 @@
     {
       "id": "bib:100059",
       "name": "Truong Moon",
-      "rank": 45,
+      "rank": 46,
       "km": 34.7,
       "bib": "100059",
-      "club": "Tổ Đội 4: Marketing & Online"
-    },
-    {
-      "id": "bib:100161",
-      "name": "Huyền Nguyễn",
-      "rank": 48,
-      "km": 33.8,
-      "bib": "100161",
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
@@ -222,7 +222,7 @@
     {
       "id": "bib:100123",
       "name": "Thị Vân Anh Tạ",
-      "rank": 76,
+      "rank": 77,
       "km": 20.0,
       "bib": "100123",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -230,7 +230,7 @@
     {
       "id": "bib:100162",
       "name": "Ngọc Bảo",
-      "rank": 78,
+      "rank": 79,
       "km": 18.9,
       "bib": "100162",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -452,9 +452,17 @@
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
+      "id": "bib:100183",
+      "name": "Trung Nguyễn",
+      "rank": 155,
+      "km": 0.0,
+      "bib": "100183",
+      "club": "Tổ Đội 4: Marketing & Online"
+    },
+    {
       "id": "bib:100179",
       "name": "Nguyễn Thảo",
-      "rank": 155,
+      "rank": 156,
       "km": 0.0,
       "bib": "100179",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -462,23 +470,15 @@
     {
       "id": "bib:100176",
       "name": "Dy Dy",
-      "rank": 157,
+      "rank": 158,
       "km": 0.0,
       "bib": "100176",
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
-      "id": "bib:100183",
-      "name": "Trung Nguyễn",
-      "rank": 160,
-      "km": 0.0,
-      "bib": "100183",
-      "club": "Tổ Đội 4: Marketing & Online"
-    },
-    {
       "id": "bib:100147",
       "name": "Nguyễn Minh Quân",
-      "rank": 161,
+      "rank": 163,
       "km": 0.0,
       "bib": "100147",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -486,7 +486,7 @@
     {
       "id": "bib:100054",
       "name": "Moon Kim",
-      "rank": 179,
+      "rank": 180,
       "km": 0.0,
       "bib": "100054",
       "club": "Tổ Đội 4: Marketing & Online"
