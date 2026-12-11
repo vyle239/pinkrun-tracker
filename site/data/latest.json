@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-11T14:15:26+07:00",
+  "at": "2026-12-11T14:17:23+07:00",
   "teams": [
     {
       "id": "to doi 1: cong nghe thong tin & ecommerce operation",
@@ -548,19 +548,19 @@
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
-      "id": "bib:100213",
-      "name": "Quách Ngọc",
+      "id": "bib:100208",
+      "name": "Bùi Thị Minh Ngân",
       "rank": 182,
       "km": 0.0,
-      "bib": "100213",
+      "bib": "100208",
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
-      "id": "bib:100208",
-      "name": "Bùi Thị Minh Ngân",
+      "id": "bib:100213",
+      "name": "Quách Ngọc",
       "rank": 183,
       "km": 0.0,
-      "bib": "100208",
+      "bib": "100213",
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
@@ -580,11 +580,11 @@
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
-      "id": "bib:100199",
-      "name": "Đào Hoàng Diệu Linh",
+      "id": "bib:100194",
+      "name": "Chung Thanh Tâm",
       "rank": 186,
       "km": 0.0,
-      "bib": "100199",
+      "bib": "100194",
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
@@ -596,19 +596,19 @@
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
-      "id": "bib:100194",
-      "name": "Chung Thanh Tâm",
+      "id": "bib:100190",
+      "name": "Nguyễn  Tâm",
       "rank": 189,
       "km": 0.0,
-      "bib": "100194",
+      "bib": "100190",
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
-      "id": "bib:100190",
-      "name": "Nguyễn  Tâm",
+      "id": "bib:100199",
+      "name": "Đào Hoàng Diệu Linh",
       "rank": 190,
       "km": 0.0,
-      "bib": "100190",
+      "bib": "100199",
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
@@ -908,7 +908,7 @@
     {
       "id": "athlete:e1268c7b498d2161",
       "name": "Nguyễn Đặng Quỳnh Như",
-      "rank": 200,
+      "rank": 199,
       "km": 0.0,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
