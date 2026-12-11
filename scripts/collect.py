@@ -120,9 +120,23 @@ def collect():
             target=matches[0]
             members=[]; warning=None
             opponent_members=[]; opponent_warning=None
+            award_stats={}
             try:
                 open_page(page)
                 people=all_rows(page,'individual')
+                # Only aggregate counts for other teams; do not publish their individual identities.
+                for club in teams:
+                    roster=get_members(page,people,club)
+                    observed=len(roster)
+                    registered=club.get('registered')
+                    complete=registered is not None and observed==registered
+                    award_stats[club['id']]={
+                        'observed':observed,
+                        'registered':registered,
+                        'complete':complete,
+                        'over150':sum(x['km']>150 for x in roster) if complete else None,
+                        'atleast50':sum(x['km']>=50 for x in roster) if complete else None,
+                    }
                 expected=sum(x['registered'] or 0 for x in teams)
                 print(f'Global scoreboard: {len(people)} rows / {expected} registered',file=sys.stderr)
                 members=get_members(page,people,target)
@@ -150,7 +164,7 @@ def collect():
                 x['id']='athlete:'+anon
                 x.pop('bib',None)
                 if not CFG['publish_member_names']: x['name']='VĐV '+anon[:6]
-            return {'at':datetime.now(TZ).isoformat(timespec='seconds'),'teams':teams,'members':members,'target_id':target['id'],'member_warning':warning,'opponent_members':opponent_members,'opponent_warning':opponent_warning}
+            return {'at':datetime.now(TZ).isoformat(timespec='seconds'),'teams':teams,'members':members,'target_id':target['id'],'member_warning':warning,'opponent_members':opponent_members,'opponent_warning':opponent_warning,'award_stats':award_stats}
         except Exception:
             page.screenshot(path=str(ROOT/'debug.png'),full_page=True)
             (ROOT/'debug.html').write_text(page.content())
