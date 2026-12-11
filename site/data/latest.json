@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-11T16:12:33+07:00",
+  "at": "2026-12-11T16:14:33+07:00",
   "teams": [
     {
       "id": "to doi 1: cong nghe thong tin & ecommerce operation",
@@ -548,17 +548,9 @@
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
-      "id": "bib:100213",
-      "name": "Quách Ngọc",
-      "rank": 182,
-      "km": 0.0,
-      "bib": "100213",
-      "club": "Tổ Đội 4: Marketing & Online"
-    },
-    {
       "id": "bib:100208",
       "name": "Bùi Thị Minh Ngân",
-      "rank": 183,
+      "rank": 182,
       "km": 0.0,
       "bib": "100208",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -566,41 +558,49 @@
     {
       "id": "bib:100206",
       "name": "Pham Huong",
-      "rank": 184,
+      "rank": 183,
       "km": 0.0,
       "bib": "100206",
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
-      "id": "bib:100196",
-      "name": "Mi Ri",
-      "rank": 186,
+      "id": "bib:100213",
+      "name": "Quách Ngọc",
+      "rank": 184,
       "km": 0.0,
-      "bib": "100196",
+      "bib": "100213",
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
       "id": "bib:100194",
       "name": "Chung Thanh Tâm",
-      "rank": 187,
+      "rank": 186,
       "km": 0.0,
       "bib": "100194",
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
-      "id": "bib:100193",
-      "name": "Phạm Xuân Quỳnh",
-      "rank": 188,
+      "id": "bib:100196",
+      "name": "Mi Ri",
+      "rank": 187,
       "km": 0.0,
-      "bib": "100193",
+      "bib": "100196",
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
       "id": "bib:100190",
       "name": "Nguyễn  Tâm",
-      "rank": 189,
+      "rank": 188,
       "km": 0.0,
       "bib": "100190",
+      "club": "Tổ Đội 4: Marketing & Online"
+    },
+    {
+      "id": "bib:100193",
+      "name": "Phạm Xuân Quỳnh",
+      "rank": 189,
+      "km": 0.0,
+      "bib": "100193",
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
@@ -630,7 +630,7 @@
     {
       "id": "bib:100054",
       "name": "Moon Kim",
-      "rank": 213,
+      "rank": 214,
       "km": 0.0,
       "bib": "100054",
       "club": "Tổ Đội 4: Marketing & Online"
