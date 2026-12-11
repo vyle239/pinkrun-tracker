@@ -137,15 +137,21 @@ function renderDuel(){
     dateSelect.innerHTML=opts.map(d=>'<option value="'+d+'">'+(d==='all'?'Tất cả ngày':dateLabel(d))+'</option>').join('');
     dateSelect.value=opts.includes(old)?old:availableDays.at(-1)??'all';
     const chosen=dateSelect.value,events=[];
-    for(let i=1;i<liveHistory.length;i++){
-      const before=liveHistory[i-1],after=liveHistory[i];
-      if(chosen!=='all'&&day(t(after))!==chosen)continue;
-      const prev=new Map(people(before,no).map(x=>[x.id,x]));
-      for(const x of people(after,no)){
-        if(!matches(x))continue;
-        const n=diff(x,prev.get(x.id));
-        if(n==null||Math.abs(n)<.00001)continue;
-        events.push({x,n,a:t(before),b:t(after)});
+    // Keep the latest valid observation per athlete across failed/partial crawls.
+    // Update baselines even outside the selected day so the first daily delta is retained.
+    const previousById=new Map();
+    for(const after of liveHistory){
+      const roster=people(after,no);
+      if(!roster.length)continue;
+      for(const x of roster){
+        if(!x.id||!Number.isFinite(x.km))continue;
+        const prev=previousById.get(x.id);
+        previousById.set(x.id,{x,at:t(after)});
+        if(!prev||t(after)<=prev.at)continue;
+        const n=diff(x,prev.x);
+        if(n==null||Math.abs(n)<.00001||!matches(x))continue;
+        if(chosen!=='all'&&day(t(after))!==chosen)continue;
+        events.push({x,n,a:prev.at,b:t(after)});
       }
     }
     if(no==='1'&&!isDemo&&(chosen==='all'||chosen==='2026-12-10')){
@@ -174,7 +180,11 @@ function renderDuel(){
     const kmLabel=n=>(n>0?'+':'')+fmt(n)+' km';
     const eventColor=n=>n>0?'event-up':n<0?'event-down':'muted';
     $('feedEvents'+no).innerHTML=shown.length?'<table><thead><tr><th>Ngày ghi nhận</th><th>Khung giờ / Chi tiết</th><th>Team</th><th>Thành viên</th><th>Số lượt</th><th>Tổng KM thay đổi</th><th>Tổng KM sau cập nhật cuối</th></tr></thead><tbody>'+shown.map(g=>'<tr><td>'+periodLabel(g)+'</td><td><details class="feed-detail"><summary>'+esc(windowLabel(g.events[0]))+(g.events.length>1?' · +'+(g.events.length-1)+' lượt':'')+'</summary>'+g.events.map(e=>'<div class="feed-event-line"><span>'+dateLabel(day(e.b))+' · '+esc(windowLabel(e))+'</span><b class="'+eventColor(e.n)+'">'+kmLabel(e.n)+'</b></div>').join('')+'</details></td><td><span class="team-chip '+color+'">TEAM 0'+no+'</span></td><td class="athlete-name '+color+'">'+esc(g.x.name)+'</td><td>'+g.events.length+'</td><td class="'+eventColor(g.n)+'"><b>'+kmLabel(g.n)+'</b></td><td>'+fmt(g.x.km)+' km</td></tr>').join('')+'</tbody><tfoot><tr><td colspan="4"><b>Tổng ghi nhận · '+athletes.length+' thành viên</b></td><td>'+seenEvents.size+'</td><td class="'+eventColor(athletes.reduce((s,g)=>s+g.n,0))+'"><b>'+kmLabel(athletes.reduce((s,g)=>s+g.n,0))+'</b></td><td>—</td></tr></tfoot></table>':'<div class="empty">Chưa ghi nhận thay đổi có đủ hai snapshot liên tiếp trong lựa chọn này.</div>';
-    $('feedNote'+no).textContent='Hiển thị '+shown.length+'/'+athletes.length+' thành viên có biến động · '+seenEvents.size+' lượt ghi nhận. Tổng KM = cộng các thay đổi khác nhau (bao gồm điều chỉnh âm), theo ID thành viên trong kỳ lọc; không cộng tổng KM tích lũy. Tổng cuối bảng tính cả các dòng ngoài giới hạn hiển thị. Bấm khung giờ để xem từng lượt. '+(first?'Bắt đầu tracking cá nhân: '+time(t(first))+'. ':'Chưa có snapshot cá nhân. ')+'Khung giờ là khoảng phát hiện, không phải giờ chạy. Khoảng qua 00:00 được xếp theo ngày ghi nhận, không xác định được ngày chạy.'+(no==='1'&&!isDemo?' Bao gồm 3 lượt bổ sung thủ công trước 10:51 ngày 10/12 (+26,8 km) nếu kỳ lọc phù hợp. Không cộng lại vào tổng KM chính thức.':'');
+    const teamDay=chosen==='all'?null:calendarBounds(chosen,s=>team(s,no));
+    const individualTotal=athletes.reduce((s,g)=>s+g.n,0);
+    const residual=teamDay&&!query?Math.round((teamDay.n-individualTotal)*100)/100:null;
+    const reconciliation=residual==null?'': ' Đối chiếu uplift tổ đội: '+kmLabel(teamDay.n)+' · SUM cá nhân: '+kmLabel(individualTotal)+' · Chênh lệch chưa đối soát: '+kmLabel(residual)+'. '+(Math.abs(residual)<=0.2?'Sai lệch nhỏ có thể do làm tròn tại nguồn.':'Có thể do khác mốc ghi nhận, thành viên mới hoặc thiếu dữ liệu cá nhân; không tự phân bổ.') ;
+    $('feedNote'+no).textContent='Hiển thị '+shown.length+'/'+athletes.length+' thành viên có biến động · '+seenEvents.size+' lượt ghi nhận. Tổng KM = cộng các thay đổi khác nhau (bao gồm điều chỉnh âm), theo ID thành viên trong kỳ lọc; không cộng tổng KM tích lũy. Tổng cuối bảng tính cả các dòng ngoài giới hạn hiển thị. Bấm khung giờ để xem từng lượt. '+(first?'Bắt đầu tracking cá nhân: '+time(t(first))+'. ':'Chưa có snapshot cá nhân. ')+'Khung giờ là khoảng phát hiện, không phải giờ chạy. Khoảng qua 00:00 được xếp theo ngày ghi nhận, không xác định được ngày chạy.'+(no==='1'&&!isDemo?' Bao gồm 3 lượt bổ sung thủ công trước 10:51 ngày 10/12 (+26,8 km) nếu kỳ lọc phù hợp. Không cộng lại vào tổng KM chính thức.':'')+' So sánh với lần ghi nhận hợp lệ gần nhất của từng thành viên, bỏ qua snapshot lỗi.'+reconciliation;
 
   }
 }
