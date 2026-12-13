@@ -1,39 +1,39 @@
 {
-  "at": "2026-12-13T17:19:13+07:00",
+  "at": "2026-12-13T18:33:38+07:00",
   "teams": [
     {
       "id": "to doi 1: cong nghe thong tin & ecommerce operation",
       "name": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation",
       "rank": 1,
-      "km": 2710.3,
-      "avg": 51.1,
+      "km": 2876.5,
+      "avg": 54.3,
       "registered": 53,
-      "completed": 24
+      "completed": 28
     },
     {
       "id": "to doi 4: marketing & online",
       "name": "Tổ Đội 4: Marketing & Online",
       "rank": 2,
-      "km": 2288.2,
-      "avg": 30.9,
+      "km": 2372.2,
+      "avg": 32.1,
       "registered": 74,
-      "completed": 24
+      "completed": 26
     },
     {
       "id": "to doi 8: productivity development & legal & phat trien sieu thi",
       "name": "Tổ Đội 8: Productivity Development & Legal & Phát Triển Siêu thị",
       "rank": 3,
-      "km": 1241.7,
-      "avg": 31.8,
+      "km": 1328.2,
+      "avg": 34.1,
       "registered": 39,
-      "completed": 13
+      "completed": 14
     },
     {
       "id": "to doi 2: van hanh he thong sieu thi",
       "name": "Tổ Đội 2: Vận Hành Hệ Thống Siêu Thị",
       "rank": 4,
-      "km": 608.3,
-      "avg": 43.5,
+      "km": 618.9,
+      "avg": 44.2,
       "registered": 14,
       "completed": 9
     },
@@ -41,28 +41,28 @@
       "id": "to doi 5: ke hoach",
       "name": "Tổ Đội 5: Kế Hoạch",
       "rank": 5,
-      "km": 484.2,
-      "avg": 22.0,
+      "km": 522.0,
+      "avg": 23.7,
       "registered": 22,
-      "completed": 4
+      "completed": 5
     },
     {
       "id": "to doi 7: nhan su & quan ly du an",
       "name": "Tổ Đội 7: Nhân sự  & Quản Lý Dự Án",
       "rank": 6,
-      "km": 358.0,
-      "avg": 25.6,
+      "km": 376.1,
+      "avg": 26.9,
       "registered": 14,
-      "completed": 2
+      "completed": 4
     },
     {
       "id": "to doi 6: tai chinh - ke toan",
       "name": "Tổ Đội 6: Tài chính - Kế toán",
       "rank": 7,
-      "km": 305.3,
-      "avg": 33.9,
+      "km": 321.7,
+      "avg": 35.7,
       "registered": 9,
-      "completed": 2
+      "completed": 3
     },
     {
       "id": "to doi 3: category management",
@@ -76,9 +76,9 @@
   ],
   "members": [],
   "target_id": "to doi 4: marketing & online",
-  "member_warning": "Duplicate ID across rows: bib:100117",
+  "member_warning": "Locator.text_content: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"table\").first.locator(\"tbody tr\").nth(3).locator(\"td\").nth(4)\n",
   "opponent_members": [],
-  "opponent_warning": "Duplicate ID across rows: bib:100117",
+  "opponent_warning": "Locator.text_content: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"table\").first.locator(\"tbody tr\").nth(3).locator(\"td\").nth(4)\n",
   "award_stats": {},
   "date_filter_probe": [
     {
