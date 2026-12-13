@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-13T08:13:31+07:00",
+  "at": "2026-12-13T08:15:27+07:00",
   "teams": [
     {
       "id": "to doi 1: cong nghe thong tin & ecommerce operation",
@@ -23,8 +23,8 @@
       "id": "to doi 8: productivity development & legal & phat trien sieu thi",
       "name": "Tổ Đội 8: Productivity Development & Legal & Phát Triển Siêu thị",
       "rank": 3,
-      "km": 1055.5,
-      "avg": 27.1,
+      "km": 1066.9,
+      "avg": 27.4,
       "registered": 39,
       "completed": 10
     },
@@ -126,7 +126,7 @@
     {
       "id": "bib:100059",
       "name": "Truong Moon",
-      "rank": 23,
+      "rank": 24,
       "km": 71.5,
       "bib": "100059",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -596,19 +596,19 @@
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
-      "id": "bib:100234",
-      "name": "Pham Duyen",
+      "id": "bib:100233",
+      "name": "Nguyễn Ngọc Vy",
       "rank": 198,
       "km": 0.0,
-      "bib": "100234",
+      "bib": "100233",
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
-      "id": "bib:100233",
-      "name": "Nguyễn Ngọc Vy",
+      "id": "bib:100234",
+      "name": "Pham Duyen",
       "rank": 199,
       "km": 0.0,
-      "bib": "100233",
+      "bib": "100234",
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
@@ -662,7 +662,7 @@
     {
       "id": "bib:100054",
       "name": "Moon Kim",
-      "rank": 230,
+      "rank": 229,
       "km": 0.0,
       "bib": "100054",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -737,14 +737,14 @@
     {
       "id": "athlete:d93af38e20401e6f",
       "name": "Lê Hồ Hiếu Giang",
-      "rank": 20,
+      "rank": 21,
       "km": 78.9,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
     {
       "id": "athlete:dbcd3854033d7d4a",
       "name": "Hứa Mỹ Trân",
-      "rank": 21,
+      "rank": 22,
       "km": 77.6,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
@@ -1024,7 +1024,7 @@
     {
       "id": "athlete:3e46a4ed8f703429",
       "name": "Trần Huy Nam Hưng",
-      "rank": 219,
+      "rank": 217,
       "km": 0.0,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
@@ -1038,7 +1038,7 @@
     {
       "id": "athlete:47b80138fb4b685d",
       "name": "Nguyễn Đức Thiên",
-      "rank": 229,
+      "rank": 230,
       "km": 0.0,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     }
