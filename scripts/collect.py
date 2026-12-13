@@ -121,8 +121,19 @@ def collect():
             members=[]; warning=None
             opponent_members=[]; opponent_warning=None
             award_stats={}
+            date_filter_probe=None
             try:
                 open_page(page)
+                # Read public date-filter metadata only; do not change the active filter.
+                # A date option is not evidence of an athlete's actual activity time.
+                try:
+                    date_filter_probe=page.locator('select').evaluate_all("""els => els.map(e => ({
+                      model: e.getAttribute('ng-model') || '',
+                      label: e.getAttribute('aria-label') || e.getAttribute('title') || '',
+                      options: Array.from(e.options).slice(0,80).map(o => ({label:o.textContent.trim(),value:o.value}))
+                    })).filter(e => /date|time|period|day|range/i.test(e.model+' '+e.label) || e.options.some(o => /hôm nay|hôm qua|thời gian|\\d{1,2}[/.-]\\d{1,2}/i.test(o.label)))""")
+                except Exception as e:
+                    print('DATE FILTER PROBE:',str(e),file=sys.stderr)
                 people=all_rows(page,'individual')
                 # Only aggregate counts for other teams; do not publish their individual identities.
                 for club in teams:
@@ -164,7 +175,7 @@ def collect():
                 x['id']='athlete:'+anon
                 x.pop('bib',None)
                 if not CFG['publish_member_names']: x['name']='VĐV '+anon[:6]
-            return {'at':datetime.now(TZ).isoformat(timespec='seconds'),'teams':teams,'members':members,'target_id':target['id'],'member_warning':warning,'opponent_members':opponent_members,'opponent_warning':opponent_warning,'award_stats':award_stats}
+            return {'at':datetime.now(TZ).isoformat(timespec='seconds'),'teams':teams,'members':members,'target_id':target['id'],'member_warning':warning,'opponent_members':opponent_members,'opponent_warning':opponent_warning,'award_stats':award_stats,'date_filter_probe':date_filter_probe}
         except Exception:
             page.screenshot(path=str(ROOT/'debug.png'),full_page=True)
             (ROOT/'debug.html').write_text(page.content())
