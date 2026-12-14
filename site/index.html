@@ -130,7 +130,7 @@ function renderDuel(){
   $('duelTime').textContent=current?'Snapshot '+time(t(current)):'Chưa có dữ liệu';
   const a=team(current,'1'),b=team(current,'4'),gap=diff(a,b),total=(a?.km??0)+(b?.km??0);
   $('duelHero').innerHTML=a&&b?
-    '<div class="duel-cards">'+[['1',a],['4',b]].map(([no,x])=>'<div class="duel-team '+(no==='4'?'t4':'')+'"><small title="'+esc(x.name)+'">'+esc('Team 0'+no+' · '+shortTeam(no))+'</small><b>'+fmt(x.km)+' km</b><div class="muted">#'+esc(x.rank??'—')+' · '+esc(x.registered??'—')+' người · '+fmt(x.avg)+' km/người</div></div>').join('')+'</div><div class="duel-line"><i style="width:'+(total?a.km/total*100:50)+'%"></i><i style="width:'+(total?b.km/total*100:50)+'%"></i></div><div class="duel-gap"><small class="muted">GAP TỔNG KM</small><b>'+fmt(Math.abs(gap))+' km</b><span class="muted">'+(gap>0?'Team 1 đang dẫn':gap<0?'Team 4 đang dẫn':'Hai đội đang bằng nhau')+'</span></div>':'<div class="empty">Chưa có đủ dữ liệu hai tổ đội</div>';
+    '<div class="duel-cards">'+[['1',a],['4',b]].map(([no,x])=>'<div class="duel-team '+(no==='4'?'t4':'')+'"><small title="'+esc(x.name)+'">'+esc('Team 0'+no+' · '+shortTeam(no))+'</small><b>'+fmt(x.km)+' km</b><div class="muted">#'+esc(x.rank??'—')+' · '+esc(x.registered??'—')+' người · '+fmt(x.avg)+' km/người</div></div>').join('')+'</div>':'<div class="empty">Chưa có đủ dữ liệu hai tổ đội</div>';
   // One date group = closing cumulative distance, net daily increase and growth vs opening distance.
   const closeFor=(d,no)=>{
     const end=midnight(d)+86400000;
