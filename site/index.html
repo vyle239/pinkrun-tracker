@@ -54,10 +54,10 @@ button,select,label.file{background:#251b32;border:1px solid #493552;color:#f7ef
   <p class="meta" id="duelDailyNote">Ngày lịch GMT+7: 00:00–23:59; hôm nay tính đến snapshot mới nhất.</p>
 </section>
 <section class="panel award-panel" id="teamAwards">
-  <div class="sectionhead"><div><div class="eyebrow">EXTRA AWARDS / TEAM RACE</div><h2>Tracking giải thưởng tổ đội</h2><p>Excellence · So sánh 8 tổ đội theo số VĐV hoàn thành 50 km.</p></div><span class="meta" id="awardTime"></span></div>
-  <div id="awardCards" class="award-cards"></div>
+  <div class="sectionhead"><div><div class="eyebrow">EXTRA AWARDS / TEAM RACE</div><h2>Tracking giải thưởng tổ đội</h2><p>Excellence & Outstanding · So sánh 8 tổ đội trong một bảng.</p></div><span class="meta" id="awardTime"></span></div>
+  
   <div class="scroll" id="awardTable"></div>
-  <div id="shirtTracker" class="award-card" style="margin-top:12px"></div><div id="awardCandidates" class="award-candidates"></div>
+  <div id="awardCandidates" class="award-candidates"></div>
   <p class="meta" id="awardNote"></p>
   <p class="meta">Thể lệ BTC: nếu đồng hạng, ưu tiên tổ đội có thời gian hoàn thành cự ly mục tiêu trung bình ngắn hơn. Dashboard chưa có chỉ số thời gian này nên hiển thị đồng hạng. Quy tắc ưu tiên giải có giá trị cao hơn vẫn áp dụng theo thể lệ BTC.</p>
 </section>
@@ -252,76 +252,17 @@ function renderShirtTracker(s){
  $('shirtTracker').innerHTML='<h3>🎽 100 áo · 100 VĐV hoàn thành 50 KM đầu tiên toàn công ty</h3><div class="shirt-stats"><div><small>Đã hoàn thành toàn công ty</small><b>'+fmt(total)+' / 100</b></div><div><small>Suất còn lại ước tính</small><b>'+fmt(slots)+'</b></div><div><small>Team 4 đã hoàn thành</small><b>'+fmt(target?.completed)+'</b></div></div><div class="bar"><div class="fill" style="width:'+(total==null?0:Math.min(100,total))+'%"></div></div><p class="meta">Ước tính từ tổng số hoàn thành chính thức của các tổ đội tại snapshot; không phải số áo BTC xác nhận. BXH tổng theo KM không phải thứ tự cán mốc 50 KM. Chưa có thời điểm hoàn thành chính thức từng VĐV, nên không xác nhận cá nhân nào thuộc 100 người đầu tiên.</p>';
 }
 function renderAwards(){
-  const s=hist.at(-1),teams=s?.teams??[];
-  renderShirtTracker(s);
-  $('awardTime').textContent=s?'Snapshot '+time(t(s)):'Chưa có dữ liệu';
-  const oldDay=s?calendarBounds(day(t(s)),z=>row(z,'teams',s.target_id))?.a:null;
-  const rows=teams.map(x=>{
-    const n50=Number.isInteger(x.completed)?x.completed:null;
-    const previous=oldDay?row(oldDay,'teams',x.id):null;
-    const old50=Number.isInteger(previous?.completed)?previous.completed:null;
-    return {x,n50,d50:n50!=null&&old50!=null?n50-old50:null};
-  });
-  const target=rows.find(y=>y.x.id===s?.target_id);
-  const known=rows.filter(y=>y.n50!=null);
-  const max=known.length?Math.max(...known.map(y=>y.n50)):null;
-  const leaders=known.filter(y=>y.n50===max);
-  const allKnown=known.length===rows.length&&rows.length>0;
-  const rank=n=>n==null||!allKnown?null:1+known.filter(y=>y.n50>n).length;
-  const tied=n=>known.filter(y=>y.n50===n).length>1;
-  const rankLabel=n=>rank(n)==null?'—':'#'+rank(n)+(tied(n)?' =':'');
-  const gap=n=>n==null||max==null?null:max-n;
-  const n=target?.n50,rankTarget=rank(n),gapTarget=gap(n);
-  const leaderLine=max==null?'Chưa có dữ liệu':(allKnown?'Dẫn đầu: ':'Dẫn trong số có dữ liệu: ')+leaders.map(y=>y.x.name.replace(/^Tổ Đội\s+\d+:\s*/i,'')).join(' / ')+' · '+fmt(max)+' VĐV'+(leaders.length>1?' (đồng hạng)':'');
-  $('awardCards').innerHTML='<div class="award-card"><div class="award-prize">1.000.000 VNĐ</div><h3>🏆 Excellence</h3><p>Nhiều VĐV hoàn thành cự ly mục tiêu nhất (50 km).</p><div class="award-num">'+fmt(n)+' <small style="font-size:14px;color:var(--muted)">/ '+fmt(target?.x.registered)+' VĐV</small></div><div>Team 4 · '+(rankTarget!=null?'Hạng #'+rankTarget+(tied(n)?' (đồng hạng)':''):'Chưa đủ dữ liệu xếp hạng')+'</div><p class="meta">'+esc(leaderLine)+'</p><p class="meta">'+(gapTarget==null?'Chưa xác định gap':gapTarget===0?'Đang bằng mức cao nhất đã ghi nhận':'Cách mức cao nhất đã ghi nhận '+fmt(gapTarget)+' VĐV')+'</p></div>';
-  $('awardTable').innerHTML=rows.length?'<table class="award-table"><thead><tr><th>Tổ đội</th><th>Đăng ký</th><th>Hạng</th><th>Đạt 50 KM</th><th>+ Hôm nay</th><th>Gap #1*</th></tr></thead><tbody>'+rows.sort((a,b)=>(b.n50??-1)-(a.n50??-1)||(a.x.rank??999)-(b.x.rank??999)).map(y=>'<tr class="'+(y.x.id===s.target_id?'target':'')+'"><td>'+esc(y.x.name)+'</td><td>'+fmt(y.x.registered)+'</td><td>'+rankLabel(y.n50)+'</td><td><b>'+fmt(y.n50)+'</b></td><td>'+signed(y.d50)+'</td><td>'+fmt(gap(y.n50))+'</td></tr>').join('')+'</tbody></table>':'<div class="empty">Chưa có dữ liệu tổ đội.</div>';
-  // Full Team 4 Excellence roster, with exclusive progress bands.
-  const completeRoster=snap=>{
-    const club=row(snap,'teams',snap?.target_id),members=snap?.members;
-    return Number.isInteger(club?.registered)&&Array.isArray(members)&&members.length===club.registered&&new Set(members.map(x=>x.id)).size===members.length&&members.every(x=>x.id&&Number.isFinite(x.km)&&x.km>=0);
-  };
-  const rosterSnap=hist.slice().reverse().find(completeRoster);
-  const roster=rosterSnap?.members??[];
-  const panel=$('awardCandidates');
-  const opened=Array.from(panel.querySelectorAll?.('details[data-band]')??[]);
-  const openState=new Map(opened.map(el=>[el.dataset.band,el.open]));
-  if(!rosterSnap){panel.innerHTML='<div class="award-card"><h3>Excellence · Tiến độ toàn Team 4</h3><p class="meta">Chưa có snapshot cá nhân đầy đủ; không suy diễn số thành viên.</p></div>';}
-  else{
-    const bands=[
-      {id:'done',name:'Đã hoàn thành',range:'≥ 50 km',color:'#55e5ad',match:k=>k>=50,open:false},
-      {id:'near',name:'Sắp hoàn thành',range:'40 – dưới 50 km',color:'#ff80bf',match:k=>k>=40&&k<50,open:true},
-      {id:'good',name:'Tiến độ tốt',range:'30 – dưới 40 km',color:'#ffd166',match:k=>k>=30&&k<40,open:true},
-      {id:'half',name:'Đang tích lũy',range:'20 – dưới 30 km',color:'#c3a6ff',match:k=>k>=20&&k<30,open:false},
-      {id:'early',name:'Cần tăng tiến độ',range:'10 – dưới 20 km',color:'#9bbaff',match:k=>k>=10&&k<20,open:false},
-      {id:'start',name:'Mới bắt đầu',range:'Trên 0 – dưới 10 km',color:'#a8a1b3',match:k=>k>0&&k<10,open:false},
-      {id:'zero',name:'Chưa ghi nhận KM',range:'0 km',color:'#8a8496',match:k=>k===0,open:false}
-    ].map(g=>({...g,people:roster.filter(x=>g.match(x.km)).sort((a,b)=>b.km-a.km||a.name.localeCompare(b.name,'vi'))}));
-    const n=roster.length,done=bands[0].people.length,near=bands[1].people.length;
-    const official=row(rosterSnap,'teams',rosterSnap.target_id)?.completed;
-    const today=todayKey();
-    const todayCell=x=>{const lookup=z=>row(z,'members',x.id);const v=calendarBounds(today,lookup);return v&&t(v.b)<=t(rosterSnap)?calendarValue(today,lookup):'—';};
-    const dist='<div class="excellence-dist">'+bands.map(g=>'<div class="excellence-dist-item"><div><span style="color:'+g.color+'">'+g.name+'</span><b>'+g.people.length+' / '+n+'</b></div><div class="bar"><div class="fill" style="width:'+(n?g.people.length/n*100:0)+'%;background:'+g.color+'"></div></div><small class="muted">'+g.range+' · '+fmt(n?g.people.length/n*100:0)+'%</small></div>').join('')+'</div>';
-    const groupHTML=bands.map(g=>'<details class="excellence-band" data-band="'+g.id+'" '+((openState.has(g.id)?openState.get(g.id):g.open)?'open':'')+'><summary><span class="excellence-band-title"><i style="background:'+g.color+'"></i><b>'+g.name+'</b><small>'+g.range+'</small></span><span><b style="color:'+g.color+'">'+g.people.length+' VĐV</b> · '+fmt(n?g.people.length/n*100:0)+'%</span></summary><div class="scroll">'+(g.people.length?'<table><thead><tr><th>Thành viên</th><th>BXH tổng</th><th>KM hiện tại</th><th>Tiến độ 50 KM</th><th>Còn thiếu</th><th>+ '+dateLabelForAwards(today)+'</th></tr></thead><tbody>'+g.people.map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+athleteRankCell(x)+'</td><td><b>'+fmt(x.km)+' km</b></td><td class="progress"><div class="bar"><div class="fill" style="background:'+g.color+';width:'+Math.min(100,x.km/50*100)+'%"></div></div><span>'+fmt(x.km/50*100)+'%</span></td><td>'+ (x.km>=50?'<span class="pos">Đã đạt</span>':fmt(50-x.km)+' km')+'</td><td>'+todayCell(x)+'</td></tr>').join('')+'</tbody></table>':'<p class="meta">Không có thành viên trong nhóm này.</p>')+'</div></details>').join('');
-    panel.innerHTML='<div class="award-card excellence-roster"><div class="sectionhead"><div><h3>Excellence · Tiến độ toàn Team 4</h3><p class="meta">'+n+' thành viên · Snapshot cá nhân '+time(t(rosterSnap))+(rosterSnap!==s?' · Dùng snapshot đầy đủ gần nhất vì lượt mới thiếu dữ liệu':'')+'</p></div></div>'+dist+'<p class="meta">Mở từng nhóm để xem toàn bộ thành viên, BXH tổng, tiến độ, KM còn thiếu và uplift ngày theo mốc snapshot. ★ = Top 100 theo KM hiện tại, không đồng nghĩa đủ điều kiện nhận áo. Nhóm tự thay đổi khi có dữ liệu mới. '+(Number.isInteger(official)&&official!==done?'Số đạt 50 KM theo cá nhân ('+done+') khác số hoàn thành chính thức ('+official+'); bảng giải thưởng phía trên dùng số chính thức. ':'')+'~ là ước tính; — là thiếu mốc.</p>'+groupHTML+'</div>';
-  }
-  // Outstanding: use the same complete snapshot for both teams.
-  const os=hist.slice().reverse().find(z=>completeRoster(z)&&Array.isArray(z.opponent_members)&&z.opponent_members.length===z.teams?.find(x=>/^to doi 1:/.test(x.id)||x.id==='t1')?.registered&&new Set(z.opponent_members.map(x=>x.id)).size===z.opponent_members.length&&z.opponent_members.every(x=>x.id&&Number.isFinite(x.km)&&x.km>=0));
-  const oldOutstanding=panel.parentElement.querySelector('#outstandingRoad');
-  const openedRoad=new Map(Array.from(oldOutstanding?.querySelectorAll('details[data-road]')??[]).map(x=>[x.dataset.road,x.open]));
-  const road=document.createElement('div');road.id='outstandingRoad';road.className='award-card excellence-roster';
-  if(!os){road.innerHTML='<h3>🏆 Outstanding · Road to 150 KM</h3><p class="meta">Chưa có snapshot đầy đủ của cả hai team.</p>';}
-  else{
-    const groups=[{name:'Marketing & Online',color:'#ff80bf',key:'4',people:os.members},{name:'IT & Ecommerce Ops',color:'#9bbaff',key:'1',people:os.opponent_members}];
-    const count=(g,lo,hi=Infinity)=>g.people.filter(x=>x.km>=lo&&x.km<hi).length;
-    const gap=count(groups[0],150)-count(groups[1],150);
-    const days=Math.max(0,Math.round((midnight('2026-12-20')-midnight(day(t(os))))/86400000));
-    const metrics=[['Đạt 50 KM',50,Infinity],['Đạt 150 KM',150,Infinity],['120 – dưới 150 KM',120,150],['100 – dưới 120 KM',100,120],['75 – dưới 100 KM',75,100],['50 – dưới 75 KM',50,75]];
-    const table='<div class="scroll"><table><thead><tr><th>Outstanding H2H</th>'+groups.map(g=>'<th style="color:'+g.color+'">'+g.name+'</th>').join('')+'</tr></thead><tbody>'+metrics.map(([label,lo,hi])=>'<tr><td>'+label+'</td>'+groups.map(g=>'<td><b>'+count(g,lo,hi)+'</b></td>').join('')+'</tr>').join('')+'<tr><td>Gap Outstanding (Marketing − IT)</td><td colspan="2">'+signed(gap)+' VĐV</td></tr><tr><td>Marketing cần thêm để vượt IT (nếu IT đứng yên)</td><td colspan="2">'+Math.max(0,1-gap)+' VĐV</td></tr></tbody></table></div>';
-    const rosterHTML=groups.map(g=>{const eligible=g.people.filter(x=>x.km>=50).sort((a,b)=>b.km-a.km);return '<details class="excellence-band" data-road="'+g.key+'" '+((openedRoad.get(g.key)??true)?'open':'')+'><summary><b style="color:'+g.color+'">'+g.name+' · '+eligible.length+' VĐV ≥ 50 KM</b><span>'+count(g,150)+' / '+eligible.length+' đạt 150</span></summary><div class="scroll"><table><thead><tr><th>Thành viên</th><th>KM hiện tại</th><th>Road to 150</th><th>Còn thiếu</th><th>KM/ngày*</th><th>KM/ngày nếu X2 20/12*</th></tr></thead><tbody>'+eligible.map(x=>{const left=Math.max(0,150-x.km);return '<tr><td>'+esc(x.name)+'</td><td><b>'+fmt(x.km)+'</b></td><td class="progress"><div class="bar"><div class="fill" style="background:'+(left===0?'#55e5ad':g.color)+';width:'+Math.min(100,x.km/150*100)+'%"></div></div><span>'+fmt(Math.min(100,x.km/150*100))+'%</span></td><td>'+(left===0?'<span class="pos">✓ Đã đạt</span>':fmt(left)+' km')+'</td><td>'+(left===0?'—':days?fmt(left/days):'—')+'</td><td>'+(left===0?'—':days?fmt(left/(days+1)):'—')+'</td></tr>';}).join('')+'</tbody></table></div></details>';}).join('');
-    road.innerHTML='<h3>🏆 Outstanding · Road to 150 KM</h3><p class="meta">Snapshot '+time(t(os))+' · '+days+' ngày còn lại sau ngày snapshot'+(os!==s?' · Dùng snapshot đầy đủ gần nhất':'')+'</p>'+table+rosterHTML+'<p class="meta">* Mô hình toán học, không phải chỉ tiêu tập luyện: chia KM còn thiếu cho số ngày từ ngày sau snapshot đến hết 20/12; cột X2 giả định cự ly thực tế bằng nhau mỗi ngày và 20/12 nhân đôi. Ngưỡng theo dõi ≥150 KM; kết quả giải chính thức theo BTC.</p>';
-  }
-  if(oldOutstanding)oldOutstanding.replaceWith(road);else panel.after(road);
-  $('awardNote').textContent='Excellence dùng số hoàn thành chính thức từ bảng tổ đội VietRace365. *Gap #1: chênh lệch so với số VĐV cao nhất đã quan sát. + Hôm nay so với snapshot gần đầu ngày, — nếu thiếu mốc. Xếp hạng tạm thời theo số VĐV, chưa phải kết quả trao giải.';
+ const s=hist.at(-1),teams=s?.teams??[];
+ $('awardTime').textContent=s?'Snapshot '+time(t(s)):'Chưa có dữ liệu';
+ const rows=teams.map(x=>{const stat=s?.award_stats?.[x.id];return {x,e:Number.isInteger(x.completed)?x.completed:null,o:stat?.complete&&Number.isInteger(stat.over150)?stat.over150:null};});
+ const rank=(y,k)=>y[k]==null||rows.some(z=>z[k]==null)?'—':'#'+(1+rows.filter(z=>z[k]>y[k]).length)+(rows.filter(z=>z[k]===y[k]).length>1?' =':'');
+ const m=rows.find(y=>y.x.id===s?.target_id),it=rows.find(y=>/^to doi 1:/.test(y.x.id)||y.x.id==='t1');
+ const gap=k=>m?.[k]!=null&&it?.[k]!=null?signed(m[k]-it[k])+' VĐV':'—';
+ $('awardTable').innerHTML=rows.length?'<table class="award-table"><thead><tr><th rowspan="2">Tổ đội</th><th rowspan="2">Đăng ký</th><th colspan="2">Excellence · 50 KM</th><th colspan="2">Outstanding · 150 KM</th></tr><tr><th>Đạt</th><th>Hạng</th><th>Đạt</th><th>Hạng</th></tr></thead><tbody>'+rows.sort((a,b)=>(a.x.id===s.target_id?-2:/^to doi 1:/.test(a.x.id)?-1:0)-(b.x.id===s.target_id?-2:/^to doi 1:/.test(b.x.id)?-1:0)||(b.e??-1)-(a.e??-1)).map(y=>'<tr class="'+(y.x.id===s.target_id?'target':'')+'"><td>'+esc(y.x.name)+'</td><td>'+fmt(y.x.registered)+'</td><td><b>'+fmt(y.e)+'</b></td><td>'+rank(y,'e')+'</td><td><b>'+fmt(y.o)+'</b></td><td>'+rank(y,'o')+'</td></tr>').join('')+'</tbody><tfoot><tr><td colspan="2">Gap Marketing − IT</td><td colspan="2">'+gap('e')+'</td><td colspan="2">'+gap('o')+'</td></tr></tfoot></table>':'<div class="empty">Chưa có dữ liệu.</div>';
+ const panel=$('awardCandidates'),open=panel.querySelector('details')?.open??false;
+ const os=hist.slice().reverse().find(z=>[['members',z.target_id],['opponent_members',z.teams?.find(x=>/^to doi 1:/.test(x.id)||x.id==='t1')?.id]].every(([key,id])=>Array.isArray(z[key])&&z[key].length>0&&z[key].length===row(z,'teams',id)?.registered&&new Set(z[key].map(x=>x.id)).size===z[key].length&&z[key].every(x=>x.id&&Number.isFinite(x.km))));
+ panel.innerHTML=os?'<details class="excellence-band" '+(open?'open':'')+'><summary><b>Road to 150 KM · Marketing & IT</b><span>Xem chi tiết cá nhân</span></summary><p class="meta">Snapshot '+time(t(os))+' · Thành viên đã đạt 50 KM</p><div class="scroll"><table><thead><tr><th>Team</th><th>Thành viên</th><th>KM</th><th>Tiến độ 150 KM</th><th>Còn thiếu</th></tr></thead><tbody>'+[['Marketing',os.members,'#ff80bf'],['IT',os.opponent_members,'#9bbaff']].flatMap(([name,people,color])=>people.filter(x=>x.km>=50).sort((a,b)=>b.km-a.km).map(x=>'<tr><td style="color:'+color+'">'+name+'</td><td>'+esc(x.name)+'</td><td>'+fmt(x.km)+'</td><td class="progress"><div class="bar"><div class="fill" style="background:'+(x.km>=150?'#55e5ad':color)+';width:'+Math.min(100,x.km/150*100)+'%"></div></div><span>'+fmt(Math.min(100,x.km/150*100))+'%</span></td><td>'+(x.km>=150?'<span class="pos">✓ Đã đạt</span>':fmt(150-x.km)+' km')+'</td></tr>')).join('')+'</tbody></table></div></details>':'';
+ $('awardNote').textContent='Excellence: số hoàn thành chính thức. Outstanding: số VĐV theo award_stats từ snapshot đầy đủ; — nếu thiếu dữ liệu. Gap = Marketing trừ IT. Xếp hạng tạm thời, chưa xét tiêu chí phụ.';
 }
 
 function render(){let s=hist.at(-1);let prev=hist.at(-2),same=s?nearest(t(s)-86400000,hist.slice(0,-1)):null,start=s?baseline(day(t(s)),hist):null;let target=row(s,'teams',s?.target_id);let members=s?.members||[],teams=s?.teams||[];let leader=teams.filter(x=>x.rank!=null).sort((a,b)=>a.rank-b.rank)[0];let complete=members.length?members.filter(x=>x.km>=50).length:null;let it=teams.find(x=>/^to doi 1:/.test(x.id)||x.id==='t1');let rawGap=diff(target,it);let gap=rawGap==null?null:Math.round(rawGap*100)/100;
