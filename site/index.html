@@ -91,7 +91,7 @@ function calendarBounds(d,lookup){
   // A first in-day observation is not proof of the time an activity occurred.
   if(d>='2026-12-13'){
     const a=inDay[0],b=inDay.at(-1);
-    return {a,b,n:lookup(b).km-lookup(a).km,approx:t(a)!==start||(!today&&t(b)!==end-1000)};
+    const id=lookup(b)?.id; const affected=!isDemo&&(id==='athlete:da49a321b5539ae9'||String(id).startsWith('to doi 1:')); const correction=affected?(d==='2026-12-13'?56:d==='2026-12-14'&&t(b)>=Date.parse('2026-12-14T19:56:19+07:00')?-57.1:0):0; return {a,b,n:lookup(b).km-lookup(a).km+correction,approx:!!correction||t(a)!==start||(!today&&t(b)!==end-1000)};
   }
   const a=valid.find(s=>s.source==='user_screenshot'&&t(s)===start)??valid.find(s=>s.source==='user_screenshot'&&t(s)===start-1000)??nearest(start,valid.filter(s=>t(s)<end));
   const b=!today?(inDay.find(s=>s.source==='user_screenshot'&&t(s)===end-1000)??inDay.at(-1)):inDay.at(-1);
@@ -108,7 +108,7 @@ const todayDelta=lookup=>calendarBounds(todayKey(),lookup)?.n??null;
 // Daily activity from 13/12: only intervals entirely inside the Vietnam calendar day.
 function activityBounds(d,lookup){return calendarBounds(d,lookup);}
 const activityTodayDelta=lookup=>activityBounds(todayKey(),lookup)?.n??null;
-const dayNote='Ngày lịch GMT+7: 00:00–23:59; hôm nay tính đến snapshot mới nhất. Từ 13/12, chỉ tính chênh lệch giữa snapshot trong cùng ngày; nếu thiếu mốc 00:00, dùng snapshot đầu tiên trong ngày và đánh dấu ~ (chưa đủ cả ngày). KM giao ngày không tự gán vào ngày nào khi thiếu giờ hoạt động thực tế. Ngày trước 13/12: ~ = ước tính từ mốc gần 00:00/cuối ngày (tối đa 40 phút); — = thiếu mốc. Rê chuột lên số để xem nguồn và mốc. Ngày 08–09/12 bổ sung ảnh đầu/cuối ngày cấp tổ đội (giờ quy ước); không có dữ liệu cá nhân từ ảnh.';
+const dayNote='Đối soát Nguyễn Duy: 56 km tạm phân bổ 13/12 (28 km ×2 theo người dùng), 1,1 km chưa rõ ngày; tổng tích lũy không đổi. Các uplift ngày vẫn là ước tính snapshot, không phải activity gốc. Ngày lịch GMT+7: 00:00–23:59; hôm nay tính đến snapshot mới nhất. Từ 13/12, chỉ tính chênh lệch giữa snapshot trong cùng ngày; nếu thiếu mốc 00:00, dùng snapshot đầu tiên trong ngày và đánh dấu ~ (chưa đủ cả ngày). KM giao ngày không tự gán vào ngày nào khi thiếu giờ hoạt động thực tế. Ngày trước 13/12: ~ = ước tính từ mốc gần 00:00/cuối ngày (tối đa 40 phút); — = thiếu mốc. Rê chuột lên số để xem nguồn và mốc. Ngày 08–09/12 bổ sung ảnh đầu/cuối ngày cấp tổ đội (giờ quy ước); không có dữ liệu cá nhân từ ảnh.';
 
 const manualTeam1Events=[{"id":"athlete:ecd181fda630f460","name":"Phạm Lê Dịu Ái","km":6.3},{"id":"athlete:da49a321b5539ae9","name":"Nguyễn Duy","km":11.6},{"id":"athlete:68f4096acf5b81c9","name":"Qui Duy","km":8.9}];
 function athleteRankCell(x){
@@ -194,6 +194,7 @@ function renderDuel(){
         if(!prev||t(after)<=prev.at)continue;
         const n=diff(x,prev.x);
         if(n==null||Math.abs(n)<.00001||!matches(x))continue;
+        if(!isDemo&&no==='1'&&x.id==='athlete:da49a321b5539ae9'&&after.at==='2026-12-14T19:56:19+07:00'&&Math.abs(n-57.1)<0.01){if(chosen==='all'||chosen==='2026-12-13')events.push({x,n:56,a:null,b:Date.parse('2026-12-13T23:59:59+07:00'),manual:true,lateCorrection:true});if(chosen==='all')events.push({x,n:1.1,a:prev.at,b:t(after),crossDay:true});continue;}
         if(chosen!=='all'&&day(t(after))!==chosen)continue;
         const e={x,n,a:prev.at,b:t(after)};
         if(day(e.b)>='2026-12-13'&&day(e.a)!==day(e.b)){
@@ -213,7 +214,7 @@ function renderDuel(){
     }
     // Sum distinct observations by stable athlete ID, not by display name.
     const grouped=new Map(),seenEvents=new Set();
-    const windowLabel=e=>e.manual?'Trước 10:51 · thủ công':day(e.a)===day(e.b)?clock(e.a)+' – '+clock(e.b):dateLabel(day(e.a))+' '+clock(e.a)+' – '+dateLabel(day(e.b))+' '+clock(e.b)+(e.crossDay?' · chưa rõ ngày':'');
+    const windowLabel=e=>e.lateCorrection?'13/12 · 28 km ×2 theo đối soát người dùng':e.manual?'Trước 10:51 · thủ công':day(e.a)===day(e.b)?clock(e.a)+' – '+clock(e.b):dateLabel(day(e.a))+' '+clock(e.a)+' – '+dateLabel(day(e.b))+' '+clock(e.b)+(e.crossDay?' · chưa rõ ngày':'');
     for(const e of events){
       const key=JSON.stringify([e.x.id,e.a,e.b,e.n,!!e.manual]);
       if(seenEvents.has(key))continue;
