@@ -1,11 +1,11 @@
 {
-  "at": "2026-12-16T01:17:25+07:00",
+  "at": "2026-12-16T02:46:04+07:00",
   "teams": [
     {
       "id": "to doi 4: marketing & online",
       "name": "Tổ Đội 4: Marketing & Online",
       "rank": 1,
-      "km": 3773.6,
+      "km": 3776.9,
       "avg": 51.0,
       "registered": 74,
       "completed": 33
@@ -124,19 +124,19 @@
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
-      "id": "bib:100127",
-      "name": "Yến Nhi",
+      "id": "bib:100154",
+      "name": "Trần Hiển Quân",
       "rank": 20,
-      "km": 123.8,
-      "bib": "100127",
+      "km": 125.4,
+      "bib": "100154",
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
-      "id": "bib:100154",
-      "name": "Trần Hiển Quân",
-      "rank": 22,
-      "km": 122.1,
-      "bib": "100154",
+      "id": "bib:100127",
+      "name": "Yến Nhi",
+      "rank": 21,
+      "km": 123.8,
+      "bib": "100127",
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
@@ -662,7 +662,7 @@
     {
       "id": "bib:100054",
       "name": "Moon Kim",
-      "rank": 229,
+      "rank": 230,
       "km": 0.0,
       "bib": "100054",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -744,7 +744,7 @@
     {
       "id": "athlete:e6ebc8e5df08ab46",
       "name": "Dâu Pé",
-      "rank": 21,
+      "rank": 22,
       "km": 123.5,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
@@ -1024,21 +1024,21 @@
     {
       "id": "athlete:e1268c7b498d2161",
       "name": "Nguyễn Đặng Quỳnh Như",
-      "rank": 224,
+      "rank": 223,
       "km": 0.0,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
     {
       "id": "athlete:3e46a4ed8f703429",
       "name": "Trần Huy Nam Hưng",
-      "rank": 225,
+      "rank": 226,
       "km": 0.0,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
     {
       "id": "athlete:47b80138fb4b685d",
       "name": "Nguyễn Đức Thiên",
-      "rank": 227,
+      "rank": 228,
       "km": 0.0,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     }
