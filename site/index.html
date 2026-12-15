@@ -59,7 +59,7 @@ button,select,label.file{background:#251b32;border:1px solid #493552;color:#f7ef
   <div class="scroll" id="awardTable"></div>
   <div id="awardCandidates" class="award-candidates"></div>
   <p class="meta" id="awardNote"></p>
-  <p class="meta">Thể lệ BTC: nếu đồng hạng, ưu tiên tổ đội có thời gian hoàn thành cự ly mục tiêu trung bình ngắn hơn. Dashboard chưa có chỉ số thời gian này nên hiển thị đồng hạng. Quy tắc ưu tiên giải có giá trị cao hơn vẫn áp dụng theo thể lệ BTC.</p>
+  <p class="meta">Đồng hạng: BTC xét thời gian hoàn thành trung bình; dashboard chưa có dữ liệu này. Ưu tiên giải giá trị cao hơn.</p>
 </section>
 <section class="panel duel-detail activity-team4">
   <div class="sectionhead"><div><div class="eyebrow t4text">TEAM 04 / MARKETING &amp; ONLINE</div><h2>Activity feed · KM thay đổi</h2><p>Mỗi thành viên một dòng · cộng KM thay đổi theo ngày/kỳ lọc · mở khung giờ để xem từng lượt.</p></div><div class="filters"><input class="search" id="feedSearch4" placeholder="Tìm tên thành viên" aria-label="Tìm thành viên đội 4"><select id="feedDate4" aria-label="Ngày ghi nhận đội 4"></select><select id="feedSort4" aria-label="Sắp xếp thành viên đội 4"><option value="km">KM tăng: Cao → thấp</option><option value="recent">Thời gian: Mới → cũ</option></select><select id="feedLimit4" aria-label="Số dòng hiển thị đội 4"><option value="100">100 dòng</option><option value="300">300 dòng</option><option value="all">Tất cả</option></select></div></div>
@@ -71,7 +71,7 @@ button,select,label.file{background:#251b32;border:1px solid #493552;color:#f7ef
 </section><div class="arena-extra" style="grid-template-columns:1fr"><section class="panel"><div class="eyebrow">Daily MVP / Top 10</div><h2>Daily Champions</h2><div id="champions" class="champ-list"></div></section></div>
 <section class="panel"><div class="sectionhead"><div><div class="eyebrow">01 / TEAM BATTLEBOARD</div><h2>Bảng xếp hạng tổ đội</h2><p>Thứ hạng chính thức · KM hôm nay từ 00:00 · đối chiếu 24h riêng</p></div><div class="meta" id="compare"></div></div><div class="scroll"><table><thead><tr><th>Hạng</th><th>Tổ đội</th><th>Tổng km</th><th>+ Hôm nay</th><th>+ Cùng giờ hôm qua</th><th>Gap tổng km*</th></tr></thead><tbody id="teams"></tbody></table></div><p class="meta">* Gap = đội đối chiếu − Marketing Online. Dương: đội đó đang dẫn; âm: Marketing Online đang dẫn.</p></section>
 
-<div class="footer">Nguồn: <a href="https://vietrace365.vn/races/hoi-thao-olym-pink-2026-giai-chay-truc-tuyen-pink-run#scoreboard" target="_blank" rel="noopener">VietRace365</a> · GitHub Actions: lịch 5 phút, tối đa 3 lượt lấy dữ liệu mỗi đợt (nghỉ 90 giây giữa các lượt). Dashboard kiểm tra dữ liệu mỗi 15 giây, ưu tiên đọc trực tiếp repository công khai; lịch chạy và bộ nhớ đệm có thể trễ. Dấu — nghĩa là thiếu dữ liệu đối chiếu. Km thay đổi có thể bao gồm đồng bộ muộn hoặc điều chỉnh của BTC.</div></main>
+<div class="footer">Nguồn: <a href="https://vietrace365.vn/races/hoi-thao-olym-pink-2026-giai-chay-truc-tuyen-pink-run#scoreboard" target="_blank" rel="noopener">VietRace365</a> · Tự kiểm tra mỗi 5 giây · Crawl cách nhau tối thiểu 15 giây sau mỗi lượt · Có thể trễ do nguồn/cache.</div></main>
 <script>
 const $=id=>document.getElementById(id), fmt=n=>n==null||!Number.isFinite(n)?'—':n.toLocaleString('vi-VN',{maximumFractionDigits:2}), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let hist=[],isDemo=false;const tolerance=40*60000;const t=x=>Date.parse(x.at);const day=x=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(x));const time=x=>new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',dateStyle:'short',timeStyle:'short'}).format(new Date(x));const row=(s,k,id)=>s?.[k]?.find(x=>x.id===id);const diff=(x,y,k='km')=>x?.[k]!=null&&y?.[k]!=null?x[k]-y[k]:null;const signed=n=>n==null?'—':`<span class="${n>0?'pos':n<0?'neg':'muted'}">${n>0?'+':''}${fmt(n)}</span>`;const midnight=d=>Date.parse(d+'T00:00:00+07:00');const nearest=(target,items)=>{let v=items.reduce((a,b)=>!a||Math.abs(t(b)-target)<Math.abs(t(a)-target)?b:a,null);return v&&Math.abs(t(v)-target)<=tolerance?v:null};const baseline=(d,items)=>nearest(midnight(d),items.filter(x=>t(x)<=midnight(d)));const empty=(n,msg)=>`<tr><td colspan="${n}" class="empty">${esc(msg)}</td></tr>`;
 
@@ -108,7 +108,7 @@ const todayDelta=lookup=>calendarBounds(todayKey(),lookup)?.n??null;
 // Daily activity from 13/12: only intervals entirely inside the Vietnam calendar day.
 function activityBounds(d,lookup){return calendarBounds(d,lookup);}
 const activityTodayDelta=lookup=>activityBounds(todayKey(),lookup)?.n??null;
-const dayNote='Ngày lịch GMT+7: 00:00–23:59; hôm nay tính đến snapshot mới nhất. Từ 13/12, chỉ tính chênh lệch giữa snapshot trong cùng ngày; nếu thiếu mốc 00:00, dùng snapshot đầu tiên trong ngày và đánh dấu ~ (chưa đủ cả ngày). KM giao ngày không tự gán vào ngày nào khi thiếu giờ hoạt động thực tế. Ngày trước 13/12: ~ = ước tính từ mốc gần 00:00/cuối ngày (tối đa 40 phút); — = thiếu mốc. Rê chuột lên số để xem nguồn và mốc. Ngày 08–09/12 bổ sung ảnh đầu/cuối ngày cấp tổ đội (giờ quy ước); không có dữ liệu cá nhân từ ảnh.';
+const dayNote='GMT+7 · ~: Ước tính/chưa đủ ngày · —: Thiếu dữ liệu. KM giao ngày chưa rõ giờ không phân bổ. Rê chuột để xem nguồn.';
 
 const manualTeam1Events=[{"id":"athlete:ecd181fda630f460","name":"Phạm Lê Dịu Ái","km":6.3},{"id":"athlete:da49a321b5539ae9","name":"Nguyễn Duy","km":11.6},{"id":"athlete:68f4096acf5b81c9","name":"Qui Duy","km":8.9}];
 function athleteRankCell(x){
@@ -168,7 +168,7 @@ function renderDuel(){
   $('duelHistory').hidden=!previousDays.length;
   $('duelPast').innerHTML=tableFor(previousDays,false);
   $('duelPast').scrollLeft=savedPastScroll;
-  $('duelDailyNote').textContent=dayNote+' Absolute = tổng KM tích lũy cuối ngày (ngày hiện tại: snapshot mới nhất). Uplift KM = Absolute − tổng đầu ngày; Uplift % = Uplift KM / tổng đầu ngày. Dòng Gap: Absolute là khoảng cách có dấu, uplift là KM rút ngắn gap, % là tỷ lệ rút ngắn trên gap đầu ngày (chỉ tính khi gap đầu ngày dương).';
+  $('duelDailyNote').textContent=dayNote+' Abs: KM tích lũy · Uplift: KM tăng trong ngày · Gap: IT − Marketing; uplift là KM rút gap.';
 
   for(const no of ['4','1']){
     const query=$('feedSearch'+no).value.trim().toLocaleLowerCase('vi');
@@ -236,7 +236,7 @@ function renderDuel(){
     const individualTotal=athletes.reduce((s,g)=>s+g.n,0);
     const residual=teamDay&&!query?Math.round((teamDay.n-individualTotal)*100)/100:null;
     const reconciliation=residual==null?'': ' Đối chiếu uplift tổ đội: '+kmLabel(teamDay.n)+' · SUM cá nhân: '+kmLabel(individualTotal)+' · Chênh lệch chưa đối soát: '+kmLabel(residual)+'. '+(Math.abs(residual)<=0.2?'Sai lệch nhỏ có thể do làm tròn tại nguồn.':'Có thể do khác mốc ghi nhận, thành viên mới hoặc thiếu dữ liệu cá nhân; không tự phân bổ.') ;
-    $('feedNote'+no).textContent='Hiển thị '+shown.length+'/'+athletes.length+' thành viên có biến động · '+seenEvents.size+' lượt ghi nhận. Tổng KM = cộng các thay đổi khác nhau (bao gồm điều chỉnh âm), theo ID thành viên trong kỳ lọc; không cộng tổng KM tích lũy. Tổng cuối bảng tính cả các dòng ngoài giới hạn hiển thị. Bấm khung giờ để xem từng lượt. Sắp xếp thời gian theo lần ghi nhận thay đổi mới nhất; sắp xếp KM theo tổng KM thay đổi trong kỳ lọc. '+(first?'Bắt đầu tracking cá nhân: '+time(t(first))+'. ':'Chưa có snapshot cá nhân. ')+'Khung giờ là khoảng phát hiện, không phải giờ chạy. Từ 13/12, chỉ tính các khoảng có cả hai snapshot trong cùng ngày GMT+7. Snapshot đầu tiên trong ngày là baseline nếu thiếu đúng 00:00. '+(crossDay.length?'Khoảng qua 00:00 chưa xác định ngày: '+crossDay.length+' lượt, net '+kmLabel(crossDay.reduce((n,e)=>n+e.n,0))+(chosen==='all'?' (đánh dấu *, chỉ tính trong tổng toàn kỳ). ':' (không cộng vào ngày đang chọn). '):'')+(no==='1'&&!isDemo?' Bao gồm 3 lượt bổ sung thủ công trước 10:51 ngày 10/12 (+26,8 km) nếu kỳ lọc phù hợp. Không cộng lại vào tổng KM chính thức.':'')+' So sánh với lần ghi nhận hợp lệ gần nhất của từng thành viên, bỏ qua snapshot lỗi.'+reconciliation;
+    $('feedNote'+no).textContent='Hiển thị '+shown.length+'/'+athletes.length+' VĐV · '+seenEvents.size+' lượt. Giờ ghi nhận ≠ giờ chạy; tổng gồm điều chỉnh âm. '+(crossDay.length?'Chưa phân bổ qua ngày: '+crossDay.length+' lượt. ':'')+(no==='1'&&!isDemo?'Có dữ liệu bổ sung thủ công 10/12. ':'')+reconciliation;
 
   }
 }
@@ -249,7 +249,7 @@ function renderShirtTracker(s){
  const total=complete?teams.reduce((n,x)=>n+x.completed,0):null;
  const target=teams.find(x=>x.id===s?.target_id);
  const slots=total==null?null:Math.max(0,100-total);
- $('shirtTracker').innerHTML='<h3>🎽 100 áo · 100 VĐV hoàn thành 50 KM đầu tiên toàn công ty</h3><div class="shirt-stats"><div><small>Đã hoàn thành toàn công ty</small><b>'+fmt(total)+' / 100</b></div><div><small>Suất còn lại ước tính</small><b>'+fmt(slots)+'</b></div><div><small>Team 4 đã hoàn thành</small><b>'+fmt(target?.completed)+'</b></div></div><div class="bar"><div class="fill" style="width:'+(total==null?0:Math.min(100,total))+'%"></div></div><p class="meta">Ước tính từ tổng số hoàn thành chính thức của các tổ đội tại snapshot; không phải số áo BTC xác nhận. BXH tổng theo KM không phải thứ tự cán mốc 50 KM. Chưa có thời điểm hoàn thành chính thức từng VĐV, nên không xác nhận cá nhân nào thuộc 100 người đầu tiên.</p>';
+ $('shirtTracker').innerHTML='<h3>🎽 100 áo · 100 VĐV hoàn thành 50 KM đầu tiên toàn công ty</h3><div class="shirt-stats"><div><small>Đã hoàn thành toàn công ty</small><b>'+fmt(total)+' / 100</b></div><div><small>Suất còn lại ước tính</small><b>'+fmt(slots)+'</b></div><div><small>Team 4 đã hoàn thành</small><b>'+fmt(target?.completed)+'</b></div></div><div class="bar"><div class="fill" style="width:'+(total==null?0:Math.min(100,total))+'%"></div></div><p class="meta">Số áo ước tính, chưa được BTC xác nhận; không xác định thứ tự cán mốc 50 KM.</p>';
 }
 function renderAwards(){
  const s=hist.at(-1),teams=s?.teams??[];
@@ -274,9 +274,9 @@ function renderAwards(){
  const marketing=sorted(os.members),itPeople=sorted(os.opponent_members);
  const body=groups.map(([key,label,lo,hi])=>{const people=marketing.filter(x=>x.km>=lo&&x.km<hi);return '<tr><td colspan="'+(6+dates.length)+'" style="color:#ff80bf;background:rgba(255,128,191,.07)"><b>'+esc(label)+' · '+people.length+' VĐV</b></td></tr>'+makeRows(people,'#ff80bf',marketing.findIndex(x=>x.id===people[0]?.id),true);}).join('');
  const details=(key,label,html)=>'<details class="excellence-band" data-road="'+key+'" '+((opened.get(key)??true)?'open':'')+'><summary><b>'+label+'</b></summary><div class="scroll"><table>'+header+'<tbody>'+html+'</tbody></table></div></details>';
- panel.innerHTML='<p class="meta">Snapshot '+time(t(os))+' · '+days+' ngày còn lại (gồm hôm nay) đến 20/12. Target là KM thực còn cần đi, tính lại theo snapshot; 20/12 đi 1,5 lần ngày thường, ghi nhận X2 (trọng số 3). Làm tròn lên 0,1 KM. Không phải chỉ tiêu tập luyện bắt buộc.</p>'+details('marketing','Marketing & Online · '+marketing.length+' VĐV',body)+details('it','IT & Ecommerce Ops · '+itPeople.length+' VĐV',makeRows(itPeople,'#9bbaff'));
+ panel.innerHTML='<p class="meta">Snapshot '+time(t(os))+' · '+days+' ngày còn lại (gồm hôm nay) đến 20/12. Target KM thực · 20/12: đi 1,5 lần, ghi nhận X2 · Chỉ để tham khảo.</p>'+details('marketing','Marketing & Online · '+marketing.length+' VĐV',body)+details('it','IT & Ecommerce Ops · '+itPeople.length+' VĐV',makeRows(itPeople,'#9bbaff'));
  }
- $('awardNote').textContent='Excellence: số hoàn thành chính thức. Outstanding: số VĐV theo award_stats từ snapshot đầy đủ; — nếu thiếu dữ liệu. Gap = Marketing trừ IT. Xếp hạng tạm thời, chưa xét tiêu chí phụ.';
+ $('awardNote').textContent='Gap = Marketing − IT · Hạng tạm tính · —: Thiếu dữ liệu.';
 }
 
 function render(){let s=hist.at(-1);let prev=hist.at(-2),same=s?nearest(t(s)-86400000,hist.slice(0,-1)):null,start=s?baseline(day(t(s)),hist):null;let target=row(s,'teams',s?.target_id);let members=s?.members||[],teams=s?.teams||[];let leader=teams.filter(x=>x.rank!=null).sort((a,b)=>a.rank-b.rank)[0];let complete=members.length?members.filter(x=>x.km>=50).length:null;let it=teams.find(x=>/^to doi 1:/.test(x.id)||x.id==='t1');let rawGap=diff(target,it);let gap=rawGap==null?null:Math.round(rawGap*100)/100;
@@ -314,7 +314,7 @@ async function load(){
     if(!loaded){if(hist.length){render();$('status').textContent+=' · Chưa lấy được snapshot mới hơn';}else{$('status').textContent='Không tải được dữ liệu. Dashboard sẽ tự thử lại sau.';}}
   }finally{loading=false;}
 }
-for(const no of ['4','1']){for(const id of ['feedDate','feedLimit','feedSort'])$(id+no).onchange=renderDuel;$('feedSearch'+no).oninput=renderDuel;}load();setInterval(()=>{if(!isDemo&&location.protocol!=='file:')load()},15000);
+for(const no of ['4','1']){for(const id of ['feedDate','feedLimit','feedSort'])$(id+no).onchange=renderDuel;$('feedSearch'+no).oninput=renderDuel;}load();setInterval(()=>{if(!isDemo&&location.protocol!=='file:')load()},5000);
 </script><!-- Manual crawl request 2026-12-11 23:09 GMT+7 -->
 <!-- Manual crawl request 2026-12-11 23:32 GMT+7 -->
 <!-- Manual crawl request 2026-12-12 08:37 GMT+7 -->
