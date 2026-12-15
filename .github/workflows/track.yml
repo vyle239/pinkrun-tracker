@@ -42,12 +42,12 @@ jobs:
         run: |
           git config user.name 'pinkrun-tracker[bot]'
           git config user.email 'pinkrun-tracker@users.noreply.github.com'
-          # First snapshot immediately; at most two follow-up observations.
-          # Respect a 60-second gap between completed collections.
+          # First snapshot immediately; at most four follow-up observations.
+          # Respect a 15-second gap between completed collections.
           successful=0
-          for round in 1 2 3; do
-            if [ "$round" -gt 1 ]; then sleep 60; fi
-            echo "Collect round $round/3 at $(date -u +%FT%TZ)"
+          for round in 1 2 3 4 5; do
+            if [ "$round" -gt 1 ]; then sleep 15; fi
+            echo "Collect round $round/5 at $(date -u +%FT%TZ)"
             if timeout 180s python scripts/collect.py; then
               git add site/data
               if ! git diff --cached --quiet; then
