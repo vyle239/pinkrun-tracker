@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-18T05:53:03+07:00",
+  "at": "2026-12-18T06:18:22+07:00",
   "teams": [
     {
       "id": "to doi 4: marketing & online",
@@ -14,7 +14,7 @@
       "id": "to doi 1: cong nghe thong tin & ecommerce operation",
       "name": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation",
       "rank": 2,
-      "km": 3788.9,
+      "km": 3790.5,
       "avg": 71.5,
       "registered": 53,
       "completed": 33
@@ -382,7 +382,7 @@
     {
       "id": "bib:100178",
       "name": "Nguyễn Thị Hương Giang Thị Hương Giang",
-      "rank": 126,
+      "rank": 127,
       "km": 36.4,
       "bib": "100178",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -390,7 +390,7 @@
     {
       "id": "bib:100191",
       "name": "Thai Son",
-      "rank": 127,
+      "rank": 128,
       "km": 36.2,
       "bib": "100191",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -398,7 +398,7 @@
     {
       "id": "bib:100212",
       "name": "Cao Yen Linh",
-      "rank": 128,
+      "rank": 129,
       "km": 36.0,
       "bib": "100212",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -406,7 +406,7 @@
     {
       "id": "bib:100173",
       "name": "Thi Thi",
-      "rank": 129,
+      "rank": 131,
       "km": 35.8,
       "bib": "100173",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -414,7 +414,7 @@
     {
       "id": "bib:100126",
       "name": "Kha Quốc",
-      "rank": 131,
+      "rank": 133,
       "km": 35.5,
       "bib": "100126",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -422,7 +422,7 @@
     {
       "id": "bib:100170",
       "name": "Thơ 9a6",
-      "rank": 133,
+      "rank": 135,
       "km": 34.6,
       "bib": "100170",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -430,7 +430,7 @@
     {
       "id": "bib:100194",
       "name": "Chung Thanh Tâm",
-      "rank": 140,
+      "rank": 141,
       "km": 32.6,
       "bib": "100194",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -438,7 +438,7 @@
     {
       "id": "bib:100207",
       "name": "Tân Nguyễn",
-      "rank": 144,
+      "rank": 145,
       "km": 31.4,
       "bib": "100207",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -446,7 +446,7 @@
     {
       "id": "bib:100163",
       "name": "Phạm Khải",
-      "rank": 145,
+      "rank": 146,
       "km": 31.3,
       "bib": "100163",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -454,7 +454,7 @@
     {
       "id": "bib:100209",
       "name": "Phan Lê Quốc Trung",
-      "rank": 146,
+      "rank": 147,
       "km": 31.2,
       "bib": "100209",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -462,7 +462,7 @@
     {
       "id": "bib:100157",
       "name": "Lê Hà",
-      "rank": 147,
+      "rank": 148,
       "km": 30.5,
       "bib": "100157",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -470,7 +470,7 @@
     {
       "id": "bib:100183",
       "name": "Trung Nguyễn",
-      "rank": 151,
+      "rank": 152,
       "km": 28.5,
       "bib": "100183",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -654,7 +654,7 @@
     {
       "id": "bib:100234",
       "name": "Pham Duyen",
-      "rank": 214,
+      "rank": 219,
       "km": 0.0,
       "bib": "100234",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -662,7 +662,7 @@
     {
       "id": "bib:100054",
       "name": "Moon Kim",
-      "rank": 228,
+      "rank": 230,
       "km": 0.0,
       "bib": "100054",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -912,35 +912,35 @@
     {
       "id": "athlete:8802d76114d19168",
       "name": "Truong Linh",
-      "rank": 135,
-      "km": 34.2,
+      "rank": 130,
+      "km": 35.8,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
     {
       "id": "athlete:26ff56393eb88ff7",
       "name": "Nguyễn Thuấn",
-      "rank": 136,
+      "rank": 137,
       "km": 34.2,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
     {
       "id": "athlete:5cc21741ea55a218",
       "name": "Thanh Nguyen Tu",
-      "rank": 138,
+      "rank": 139,
       "km": 33.8,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
     {
       "id": "athlete:c626952bba410c88",
       "name": "Bảo Trung Lê",
-      "rank": 142,
+      "rank": 143,
       "km": 32.0,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
     {
       "id": "athlete:e6be8db285bb12ea",
       "name": "Nguyễn Thành Đạt",
-      "rank": 149,
+      "rank": 150,
       "km": 30.2,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
@@ -994,9 +994,16 @@
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
     {
+      "id": "athlete:a85622d416d01c8c",
+      "name": "Huỳnh Bảo Toàn",
+      "rank": 214,
+      "km": 0.0,
+      "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
+    },
+    {
       "id": "athlete:dff9b717b635b95e",
       "name": "Thoai Tre",
-      "rank": 215,
+      "rank": 216,
       "km": 0.0,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
@@ -1015,13 +1022,6 @@
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
     {
-      "id": "athlete:a85622d416d01c8c",
-      "name": "Huỳnh Bảo Toàn",
-      "rank": 219,
-      "km": 0.0,
-      "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
-    },
-    {
       "id": "athlete:e1268c7b498d2161",
       "name": "Nguyễn Đặng Quỳnh Như",
       "rank": 223,
@@ -1029,16 +1029,16 @@
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
     {
-      "id": "athlete:3e46a4ed8f703429",
-      "name": "Trần Huy Nam Hưng",
-      "rank": 226,
+      "id": "athlete:47b80138fb4b685d",
+      "name": "Nguyễn Đức Thiên",
+      "rank": 227,
       "km": 0.0,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
     {
-      "id": "athlete:47b80138fb4b685d",
-      "name": "Nguyễn Đức Thiên",
-      "rank": 227,
+      "id": "athlete:3e46a4ed8f703429",
+      "name": "Trần Huy Nam Hưng",
+      "rank": 229,
       "km": 0.0,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     }
