@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-19T13:05:58+07:00",
+  "at": "2026-12-19T13:06:43+07:00",
   "teams": [
     {
       "id": "to doi 4: marketing & online",
       "name": "Tổ Đội 4: Marketing & Online",
       "rank": 1,
-      "km": 4567.5,
-      "avg": 61.7,
+      "km": 4573.5,
+      "avg": 61.8,
       "registered": 74,
       "completed": 36
     },
@@ -100,19 +100,19 @@
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
-      "id": "bib:100046",
-      "name": "Hoàng Ngọc",
+      "id": "bib:100135",
+      "name": "Ngo Ha Vy",
       "rank": 10,
-      "km": 200.7,
-      "bib": "100046",
+      "km": 202.9,
+      "bib": "100135",
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
-      "id": "bib:100135",
-      "name": "Ngo Ha Vy",
+      "id": "bib:100046",
+      "name": "Hoàng Ngọc",
       "rank": 11,
-      "km": 196.9,
-      "bib": "100135",
+      "km": 200.7,
+      "bib": "100046",
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
@@ -654,7 +654,7 @@
     {
       "id": "bib:100234",
       "name": "Pham Duyen",
-      "rank": 215,
+      "rank": 214,
       "km": 0.0,
       "bib": "100234",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -996,7 +996,7 @@
     {
       "id": "athlete:a85622d416d01c8c",
       "name": "Huỳnh Bảo Toàn",
-      "rank": 216,
+      "rank": 215,
       "km": 0.0,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
@@ -1008,15 +1008,15 @@
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
     {
-      "id": "athlete:bedb3c0a005d64c7",
-      "name": "Trần Hoàng Thịnh",
-      "rank": 219,
+      "id": "athlete:dff9b717b635b95e",
+      "name": "Thoai Tre",
+      "rank": 218,
       "km": 0.0,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
     {
-      "id": "athlete:dff9b717b635b95e",
-      "name": "Thoai Tre",
+      "id": "athlete:bedb3c0a005d64c7",
+      "name": "Trần Hoàng Thịnh",
       "rank": 220,
       "km": 0.0,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
@@ -1024,21 +1024,21 @@
     {
       "id": "athlete:e1268c7b498d2161",
       "name": "Nguyễn Đặng Quỳnh Như",
-      "rank": 224,
+      "rank": 223,
       "km": 0.0,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
     {
       "id": "athlete:3e46a4ed8f703429",
       "name": "Trần Huy Nam Hưng",
-      "rank": 225,
+      "rank": 224,
       "km": 0.0,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
     {
       "id": "athlete:47b80138fb4b685d",
       "name": "Nguyễn Đức Thiên",
-      "rank": 226,
+      "rank": 228,
       "km": 0.0,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     }
