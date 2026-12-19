@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-19T06:29:55+07:00",
+  "at": "2026-12-19T07:38:43+07:00",
   "teams": [
     {
       "id": "to doi 4: marketing & online",
@@ -14,8 +14,8 @@
       "id": "to doi 1: cong nghe thong tin & ecommerce operation",
       "name": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation",
       "rank": 2,
-      "km": 3857.7,
-      "avg": 72.8,
+      "km": 3871.1,
+      "avg": 73.0,
       "registered": 53,
       "completed": 33
     },
@@ -23,8 +23,8 @@
       "id": "to doi 8: productivity development & legal & phat trien sieu thi",
       "name": "Tổ Đội 8: Productivity Development & Legal & Phát Triển Siêu thị",
       "rank": 3,
-      "km": 1747.6,
-      "avg": 44.8,
+      "km": 1754.5,
+      "avg": 45.0,
       "registered": 39,
       "completed": 17
     },
@@ -32,8 +32,8 @@
       "id": "to doi 2: van hanh he thong sieu thi",
       "name": "Tổ Đội 2: Vận Hành Hệ Thống Siêu Thị",
       "rank": 4,
-      "km": 720.3,
-      "avg": 51.4,
+      "km": 722.6,
+      "avg": 51.6,
       "registered": 14,
       "completed": 10
     },
@@ -675,21 +675,21 @@
       "id": "athlete:68f4096acf5b81c9",
       "name": "Qui Duy",
       "rank": 1,
-      "km": 332.1,
-      "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
-    },
-    {
-      "id": "athlete:da49a321b5539ae9",
-      "name": "Nguyễn Duy",
-      "rank": 2,
-      "km": 271.7,
+      "km": 340.2,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
     {
       "id": "athlete:ecd181fda630f460",
       "name": "Phạm Lê Dịu Ái",
+      "rank": 2,
+      "km": 275.4,
+      "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
+    },
+    {
+      "id": "athlete:da49a321b5539ae9",
+      "name": "Nguyễn Duy",
       "rank": 3,
-      "km": 270.1,
+      "km": 271.7,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
     {
@@ -1038,7 +1038,7 @@
     {
       "id": "athlete:47b80138fb4b685d",
       "name": "Nguyễn Đức Thiên",
-      "rank": 227,
+      "rank": 226,
       "km": 0.0,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     }
