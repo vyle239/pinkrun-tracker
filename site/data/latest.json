@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-20T23:49:21+07:00",
+  "at": "2026-12-21T00:37:27+07:00",
   "teams": [
     {
       "id": "to doi 4: marketing & online",
       "name": "Tổ Đội 4: Marketing & Online",
       "rank": 1,
-      "km": 5921.1,
-      "avg": 80.0,
+      "km": 6051.7,
+      "avg": 81.8,
       "registered": 74,
       "completed": 52
     },
@@ -14,8 +14,8 @@
       "id": "to doi 1: cong nghe thong tin & ecommerce operation",
       "name": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation",
       "rank": 2,
-      "km": 4752.2,
-      "avg": 89.7,
+      "km": 4827.5,
+      "avg": 91.1,
       "registered": 53,
       "completed": 39
     },
@@ -78,15 +78,15 @@
     {
       "id": "bib:100161",
       "name": "Huyền Nguyễn",
-      "rank": 7,
-      "km": 341.4,
+      "rank": 5,
+      "km": 355.5,
       "bib": "100161",
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
       "id": "bib:100087",
       "name": "Phúc Nguyễn",
-      "rank": 8,
+      "rank": 9,
       "km": 317.9,
       "bib": "100087",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -94,23 +94,31 @@
     {
       "id": "bib:100137",
       "name": "Phạm Tươi",
-      "rank": 9,
+      "rank": 10,
       "km": 311.2,
       "bib": "100137",
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
+      "id": "bib:100154",
+      "name": "Trần Hiển Quân",
+      "rank": 11,
+      "km": 310.5,
+      "bib": "100154",
+      "club": "Tổ Đội 4: Marketing & Online"
+    },
+    {
       "id": "bib:100046",
       "name": "Hoàng Ngọc",
-      "rank": 11,
-      "km": 272.8,
+      "rank": 12,
+      "km": 280.0,
       "bib": "100046",
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
       "id": "bib:100135",
       "name": "Ngo Ha Vy",
-      "rank": 12,
+      "rank": 13,
       "km": 271.6,
       "bib": "100135",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -118,17 +126,9 @@
     {
       "id": "bib:100122",
       "name": "Phạm Công Trưởng",
-      "rank": 13,
+      "rank": 14,
       "km": 218.8,
       "bib": "100122",
-      "club": "Tổ Đội 4: Marketing & Online"
-    },
-    {
-      "id": "bib:100154",
-      "name": "Trần Hiển Quân",
-      "rank": 14,
-      "km": 213.5,
-      "bib": "100154",
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
@@ -150,8 +150,8 @@
     {
       "id": "bib:100127",
       "name": "Yến Nhi",
-      "rank": 22,
-      "km": 153.7,
+      "rank": 20,
+      "km": 163.9,
       "bib": "100127",
       "club": "Tổ Đội 4: Marketing & Online"
     },
@@ -182,8 +182,8 @@
     {
       "id": "bib:100121",
       "name": "Le Vy",
-      "rank": 29,
-      "km": 137.6,
+      "rank": 28,
+      "km": 139.8,
       "bib": "100121",
       "club": "Tổ Đội 4: Marketing & Online"
     },
@@ -654,7 +654,7 @@
     {
       "id": "bib:100234",
       "name": "Pham Duyen",
-      "rank": 214,
+      "rank": 219,
       "km": 0.0,
       "bib": "100234",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -696,14 +696,14 @@
       "id": "athlete:ecd181fda630f460",
       "name": "Phạm Lê Dịu Ái",
       "rank": 4,
-      "km": 354.0,
+      "km": 362.9,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
     {
       "id": "athlete:515617fbcbf29ea2",
       "name": "Lưu Hoàng Trọng",
-      "rank": 10,
-      "km": 278.3,
+      "rank": 7,
+      "km": 344.6,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
     {
@@ -723,14 +723,14 @@
     {
       "id": "athlete:94f4adb708ab188c",
       "name": "Le Nguyen Anh Tu",
-      "rank": 20,
+      "rank": 21,
       "km": 157.8,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
     {
       "id": "athlete:90d56a4d841db724",
       "name": "Trần Bảo  Ngân",
-      "rank": 21,
+      "rank": 22,
       "km": 153.9,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
@@ -751,7 +751,7 @@
     {
       "id": "athlete:1dfa866127780a59",
       "name": "Huong Mai",
-      "rank": 28,
+      "rank": 29,
       "km": 139.6,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
@@ -994,6 +994,13 @@
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
     {
+      "id": "athlete:dff9b717b635b95e",
+      "name": "Thoai Tre",
+      "rank": 214,
+      "km": 0.0,
+      "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
+    },
+    {
       "id": "athlete:a85622d416d01c8c",
       "name": "Huỳnh Bảo Toàn",
       "rank": 216,
@@ -1003,21 +1010,14 @@
     {
       "id": "athlete:db9d60f7dbc51309",
       "name": "nguyễn văn hậu",
-      "rank": 217,
+      "rank": 218,
       "km": 0.0,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
     {
       "id": "athlete:bedb3c0a005d64c7",
       "name": "Trần Hoàng Thịnh",
-      "rank": 218,
-      "km": 0.0,
-      "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
-    },
-    {
-      "id": "athlete:dff9b717b635b95e",
-      "name": "Thoai Tre",
-      "rank": 219,
+      "rank": 220,
       "km": 0.0,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
@@ -1031,14 +1031,14 @@
     {
       "id": "athlete:3e46a4ed8f703429",
       "name": "Trần Huy Nam Hưng",
-      "rank": 225,
+      "rank": 226,
       "km": 0.0,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
     {
       "id": "athlete:47b80138fb4b685d",
       "name": "Nguyễn Đức Thiên",
-      "rank": 227,
+      "rank": 228,
       "km": 0.0,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     }
@@ -1112,12 +1112,12 @@
           "value": ""
         },
         {
-          "label": "Tuần  trước (07/12/2026-13/12/2026)",
-          "value": "[1796576400000,1797181199999]"
+          "label": "Tuần  trước (14/12/2026-20/12/2026)",
+          "value": "[1797181200000,1797785999999]"
         },
         {
-          "label": "Tuần  này (14/12/2026-20/12/2026)",
-          "value": "[1797181200000,1797785999999]"
+          "label": "Tuần  này (21/12/2026-27/12/2026)",
+          "value": "[1797786000000,1798390799999]"
         },
         {
           "label": "Tuần  1 (30/11/2026-06/12/2026)",
