@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-20T16:03:45+07:00",
+  "at": "2026-12-20T16:35:05+07:00",
   "teams": [
     {
       "id": "to doi 4: marketing & online",
       "name": "Tổ Đội 4: Marketing & Online",
       "rank": 1,
-      "km": 5243.4,
-      "avg": 70.9,
+      "km": 5271.7,
+      "avg": 71.2,
       "registered": 74,
       "completed": 42
     },
@@ -32,8 +32,8 @@
       "id": "to doi 2: van hanh he thong sieu thi",
       "name": "Tổ Đội 2: Vận Hành Hệ Thống Siêu Thị",
       "rank": 4,
-      "km": 731.3,
-      "avg": 52.2,
+      "km": 738.0,
+      "avg": 52.7,
       "registered": 14,
       "completed": 10
     },
@@ -95,7 +95,7 @@
       "id": "bib:100135",
       "name": "Ngo Ha Vy",
       "rank": 10,
-      "km": 251.5,
+      "km": 271.6,
       "bib": "100135",
       "club": "Tổ Đội 4: Marketing & Online"
     },
@@ -238,7 +238,7 @@
     {
       "id": "bib:100184",
       "name": "Phúc Huy Trần",
-      "rank": 42,
+      "rank": 43,
       "km": 83.2,
       "bib": "100184",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -516,19 +516,19 @@
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
-      "id": "bib:100183",
-      "name": "Trung Nguyễn",
-      "rank": 162,
-      "km": 28.5,
-      "bib": "100183",
+      "id": "bib:100156",
+      "name": "Trương Trang",
+      "rank": 159,
+      "km": 30.9,
+      "bib": "100156",
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
-      "id": "bib:100156",
-      "name": "Trương Trang",
-      "rank": 169,
-      "km": 22.6,
-      "bib": "100156",
+      "id": "bib:100183",
+      "name": "Trung Nguyễn",
+      "rank": 163,
+      "km": 28.5,
+      "bib": "100183",
       "club": "Tổ Đội 4: Marketing & Online"
     },
     {
@@ -654,7 +654,7 @@
     {
       "id": "bib:100234",
       "name": "Pham Duyen",
-      "rank": 214,
+      "rank": 219,
       "km": 0.0,
       "bib": "100234",
       "club": "Tổ Đội 4: Marketing & Online"
@@ -751,7 +751,7 @@
     {
       "id": "athlete:1dfa866127780a59",
       "name": "Huong Mai",
-      "rank": 41,
+      "rank": 42,
       "km": 85.7,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
@@ -994,6 +994,13 @@
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
     {
+      "id": "athlete:a85622d416d01c8c",
+      "name": "Huỳnh Bảo Toàn",
+      "rank": 215,
+      "km": 0.0,
+      "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
+    },
+    {
       "id": "athlete:bedb3c0a005d64c7",
       "name": "Trần Hoàng Thịnh",
       "rank": 216,
@@ -1015,30 +1022,23 @@
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
     {
-      "id": "athlete:a85622d416d01c8c",
-      "name": "Huỳnh Bảo Toàn",
-      "rank": 219,
-      "km": 0.0,
-      "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
-    },
-    {
-      "id": "athlete:e1268c7b498d2161",
-      "name": "Nguyễn Đặng Quỳnh Như",
-      "rank": 223,
-      "km": 0.0,
-      "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
-    },
-    {
       "id": "athlete:3e46a4ed8f703429",
       "name": "Trần Huy Nam Hưng",
-      "rank": 225,
+      "rank": 227,
       "km": 0.0,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
     {
       "id": "athlete:47b80138fb4b685d",
       "name": "Nguyễn Đức Thiên",
-      "rank": 227,
+      "rank": 228,
+      "km": 0.0,
+      "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
+    },
+    {
+      "id": "athlete:e1268c7b498d2161",
+      "name": "Nguyễn Đặng Quỳnh Như",
+      "rank": 229,
       "km": 0.0,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     }
