@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-22T05:31:42+07:00",
+  "at": "2026-12-22T05:32:25+07:00",
   "teams": [
     {
       "id": "to doi 4: marketing & online",
@@ -1003,6 +1003,13 @@
     {
       "id": "athlete:db9d60f7dbc51309",
       "name": "nguyễn văn hậu",
+      "rank": 216,
+      "km": 0.0,
+      "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
+    },
+    {
+      "id": "athlete:dff9b717b635b95e",
+      "name": "Thoai Tre",
       "rank": 217,
       "km": 0.0,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
@@ -1011,13 +1018,6 @@
       "id": "athlete:bedb3c0a005d64c7",
       "name": "Trần Hoàng Thịnh",
       "rank": 218,
-      "km": 0.0,
-      "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
-    },
-    {
-      "id": "athlete:dff9b717b635b95e",
-      "name": "Thoai Tre",
-      "rank": 219,
       "km": 0.0,
       "club": "Tổ Đội 1: Công Nghệ Thông Tin & Ecommerce Operation"
     },
