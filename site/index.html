@@ -71,7 +71,7 @@ button,select,label.file{background:#251b32;border:1px solid #493552;color:#f7ef
 </section><div class="arena-extra" style="grid-template-columns:1fr"><section class="panel"><div class="eyebrow">Daily MVP / Top 10</div><h2>Daily Champions</h2><div id="champions" class="champ-list"></div></section></div>
 <section class="panel"><div class="sectionhead"><div><div class="eyebrow">01 / TEAM BATTLEBOARD</div><h2>Bảng xếp hạng tổ đội</h2><p>Thứ hạng chính thức · KM hôm nay từ 00:00 · đối chiếu 24h riêng</p></div><div class="meta" id="compare"></div></div><div class="scroll"><table><thead><tr><th>Hạng</th><th>Tổ đội</th><th>Tổng km</th><th>+ Hôm nay</th><th>+ Cùng giờ hôm qua</th><th>Gap tổng km*</th></tr></thead><tbody id="teams"></tbody></table></div><p class="meta">* Gap = đội đối chiếu − Marketing Online. Dương: đội đó đang dẫn; âm: Marketing Online đang dẫn.</p></section>
 
-<div class="footer">Nguồn: <a href="https://vietrace365.vn/races/hoi-thao-olym-pink-2026-giai-chay-truc-tuyen-pink-run#scoreboard" target="_blank" rel="noopener">VietRace365</a> · Tự kiểm tra mỗi 5 giây · Crawl cách nhau tối thiểu 15 giây sau mỗi lượt · Có thể trễ do nguồn/cache.</div></main>
+<div class="footer">Nguồn: <a href="https://vietrace365.vn/races/hoi-thao-olym-pink-2026-giai-chay-truc-tuyen-pink-run#scoreboard" target="_blank" rel="noopener">VietRace365</a> · Dữ liệu lưu trữ cuối kỳ · Đã dừng cập nhật.</div></main>
 <script>
 const $=id=>document.getElementById(id), fmt=n=>n==null||!Number.isFinite(n)?'—':n.toLocaleString('vi-VN',{maximumFractionDigits:2}), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let hist=[],isDemo=false;const tolerance=40*60000;const t=x=>Date.parse(x.at);const day=x=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(x));const time=x=>new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',dateStyle:'short',timeStyle:'short'}).format(new Date(x));const row=(s,k,id)=>s?.[k]?.find(x=>x.id===id);const diff=(x,y,k='km')=>x?.[k]!=null&&y?.[k]!=null?x[k]-y[k]:null;const signed=n=>n==null?'—':`<span class="${n>0?'pos':n<0?'neg':'muted'}">${n>0?'+':''}${fmt(n)}</span>`;const midnight=d=>Date.parse(d+'T00:00:00+07:00');const nearest=(target,items)=>{let v=items.reduce((a,b)=>!a||Math.abs(t(b)-target)<Math.abs(t(a)-target)?b:a,null);return v&&Math.abs(t(v)-target)<=tolerance?v:null};const baseline=(d,items)=>nearest(midnight(d),items.filter(x=>t(x)<=midnight(d)));const empty=(n,msg)=>`<tr><td colspan="${n}" class="empty">${esc(msg)}</td></tr>`;
 
@@ -294,7 +294,7 @@ async function readData(base,file){
 async function load(){
   if(loading)return;
   loading=true;
-  const bases=location.hostname==='vyle239.github.io'?[repoData,'data/']:['data/'];
+  const bases=['data/'];
   const previous=hist.at(-1)?.at;
   try{
     let loaded=false;
@@ -314,7 +314,7 @@ async function load(){
     if(!loaded){if(hist.length){render();$('status').textContent+=' · Chưa lấy được snapshot mới hơn';}else{$('status').textContent='Không tải được dữ liệu. Dashboard sẽ tự thử lại sau.';}}
   }finally{loading=false;}
 }
-for(const no of ['4','1']){for(const id of ['feedDate','feedLimit','feedSort'])$(id+no).onchange=renderDuel;$('feedSearch'+no).oninput=renderDuel;}load();setInterval(()=>{if(!isDemo&&location.protocol!=='file:')load()},5000);
+for(const no of ['4','1']){for(const id of ['feedDate','feedLimit','feedSort'])$(id+no).onchange=renderDuel;$('feedSearch'+no).oninput=renderDuel;}load();
 </script><!-- Manual crawl request 2026-12-11 23:09 GMT+7 -->
 <!-- Manual crawl request 2026-12-11 23:32 GMT+7 -->
 <!-- Manual crawl request 2026-12-12 08:37 GMT+7 -->
