@@ -1,4 +1,4 @@
-name: PinkRUN score tracker
+name: PinkRUN archive
 on:
   workflow_dispatch:
   push:
@@ -6,79 +6,25 @@ on:
     paths:
       - '.github/workflows/track.yml'
       - 'site/index.html'
-      - 'scripts/collect.py'
-      - 'requirements.txt'
-      - 'config.json'
-  schedule:
-    - cron: '2-57/5 * * * *'
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 concurrency:
   group: pinkrun-tracker
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
-  collect:
+  archive:
+    if: vars.ENABLE_PAGES == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: main
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-          cache: pip
-      - run: pip install -r requirements.txt
-      - name: Cache Chromium
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
-      - run: python -m playwright install --with-deps chromium
-      - name: Collect and publish snapshots in a short burst
-        shell: bash
-        run: |
-          git config user.name 'pinkrun-tracker[bot]'
-          git config user.email 'pinkrun-tracker@users.noreply.github.com'
-          # First snapshot immediately; at most four follow-up observations.
-          # Respect a 15-second gap between completed collections.
-          successful=0
-          for round in 1 2 3 4 5; do
-            if [ "$round" -gt 1 ]; then sleep 15; fi
-            echo "Collect round $round/5 at $(date -u +%FT%TZ)"
-            if timeout 180s python scripts/collect.py; then
-              git add site/data
-              if ! git diff --cached --quiet; then
-                git commit -m "PinkRUN snapshot $(date -u +%FT%TZ)"
-                git pull --rebase origin main
-                git push
-              fi
-              successful=$((successful+1))
-            else
-              echo "::warning::Collection round $round failed; retaining last successful snapshot."
-            fi
-          done
-          test "$successful" -gt 0
-      - name: Upload collection diagnostics
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: scoreboard-debug
-          path: |
-            debug.html
-            debug.png
-          if-no-files-found: ignore
-          retention-days: 2
-      - name: Publish dashboard artifact
-        uses: actions/upload-pages-artifact@v4
-        if: vars.ENABLE_PAGES == 'true'
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: site
   deploy:
     if: vars.ENABLE_PAGES == 'true'
-    needs: collect
+    needs: archive
     runs-on: ubuntu-24.04
     environment:
       name: github-pages
